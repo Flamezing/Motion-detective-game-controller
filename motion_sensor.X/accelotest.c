@@ -13,6 +13,14 @@
 #define T0_TICKS_1MS    ((_XTAL_FREQ / 4UL) / 4UL / 1000UL) // 500 ticks @ 8MHz
 #define T0_PRELOAD_1MS  (65536UL - T0_TICKS_1MS)
 
+// UX Timing & Lane States
+#define LOOP_DT_MS      20      // 20ms per loop tick (50Hz)
+#define HOLD_TIME_MS    300     // Minimum ms to lock a lane after switching
+
+#define LANE_MID        0
+#define LANE_LEFT       1
+#define LANE_RIGHT      2
+
 // ============================================================================
 // 2. TIMER0 1MS DELAY
 // ============================================================================
@@ -111,7 +119,11 @@ void main(void) {
     LATD &= ~0x0F; // Start with RD0, RD1, RD2, RD3 OFF
 
     delay_ms_T0(200);
-    UART_WriteString("\r\nGY-61 XYZ & LED Direction Test Started\r\n");
+    UART_WriteString("\r\nGY-61 XYZ & Smooth Lane Test Started\r\n");
+
+    unsigned char current_lane = LANE_MID;
+    unsigned int hold_timer_ms = 0;
+    unsigned char print_counter = 0;
 
     while (1) {
         int raw_x = (int)GY61_ReadChannel(0);
@@ -123,46 +135,85 @@ void main(void) {
         int dy = raw_y - 340;
         int dz = raw_z - 340;
 
-        UART_WriteString("RAW X:");
-        UART_WriteInt(raw_x);
-        UART_WriteString(" Y:");
-        UART_WriteInt(raw_y);
-        UART_WriteString(" Z:");
-        UART_WriteInt(raw_z);
-
-        UART_WriteString("  |  DELTA dX:");
-        UART_WriteInt(dx);
-        UART_WriteString(" dY:");
-        UART_WriteInt(dy);
-        UART_WriteString(" dZ:");
-        UART_WriteInt(dz);
-        UART_WriteString("\r\n");
-
         // 1. Independent dY indicator on RD0 (Pin 19)
         if (dy <= -20) {
-            LATDbits.LATD0 = 1; // RD0 ON
+            LATDbits.LATD0 = 1;
         } else {
-            LATDbits.LATD0 = 0; // RD0 OFF
+            LATDbits.LATD0 = 0;
         }
 
-        // 2. Left / Mid / Right LED indicator based on dZ (unchanged)
-        if (dz <= -35) {
-            // Left: RD3 ON
+        // 2. Count down the hold timer if locked in a lane
+        if (hold_timer_ms > 0) {
+            if (hold_timer_ms > LOOP_DT_MS) {
+                hold_timer_ms -= LOOP_DT_MS;
+            } else {
+                hold_timer_ms = 0;
+            }
+        }
+
+        // 3. Only check for a lane change once the hold timer expires
+        if (hold_timer_ms == 0) {
+            unsigned char next_lane = current_lane;
+
+            if (current_lane == LANE_MID) {
+                if (dz <= -35) {
+                    next_lane = LANE_LEFT;
+                } else if (dz >= 60) {
+                    next_lane = LANE_RIGHT;
+                }
+            } else if (current_lane == LANE_LEFT) {
+                // Hysteresis: must tilt back past -20 to return to MID
+                if (dz >= 60) {
+                    next_lane = LANE_RIGHT;
+                } else if (dz > -20) {
+                    next_lane = LANE_MID;
+                }
+            } else if (current_lane == LANE_RIGHT) {
+                // Hysteresis: must tilt back past +45 to return to MID
+                if (dz <= -35) {
+                    next_lane = LANE_LEFT;
+                } else if (dz < 45) {
+                    next_lane = LANE_MID;
+                }
+            }
+
+            // If a change actually happened, apply it and start the hold timer
+            if (next_lane != current_lane) {
+                current_lane = next_lane;
+                hold_timer_ms = HOLD_TIME_MS;
+            }
+        }
+
+        // 4. Drive LEDs according to locked lane
+        if (current_lane == LANE_LEFT) {
             LATDbits.LATD3 = 1;
             LATDbits.LATD2 = 0;
             LATDbits.LATD1 = 0;
-        } else if (dz >= 60) {
-            // Right: RD1 ON
+        } else if (current_lane == LANE_RIGHT) {
             LATDbits.LATD3 = 0;
             LATDbits.LATD2 = 0;
             LATDbits.LATD1 = 1;
         } else {
-            // Mid (-34 to +59): RD2 ON
             LATDbits.LATD3 = 0;
             LATDbits.LATD2 = 1;
             LATDbits.LATD1 = 0;
         }
 
-        delay_ms_T0(150);
+        // 5. Print to PuTTY every ~140ms (7 * 20ms) so terminal stays readable
+        if (++print_counter >= 7) {
+            print_counter = 0;
+            UART_WriteString("dX:");
+            UART_WriteInt(dx);
+            UART_WriteString(" dY:");
+            UART_WriteInt(dy);
+            UART_WriteString(" dZ:");
+            UART_WriteInt(dz);
+            UART_WriteString(" | LANE: ");
+            if (current_lane == LANE_LEFT)       UART_WriteString("LEFT\r\n");
+            else if (current_lane == LANE_RIGHT) UART_WriteString("RIGHT\r\n");
+            else                                 UART_WriteString("MID\r\n");
+        }
+
+        delay_ms_T0(LOOP_DT_MS);
     }
 }

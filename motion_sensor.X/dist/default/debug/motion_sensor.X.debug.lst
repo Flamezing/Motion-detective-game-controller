@@ -1,0 +1,2041 @@
+
+
+Microchip MPLAB XC8 Assembler V4.00 build 20260614213421 
+                                                                                               Sat Dec  5 15:32:15 2026
+
+Microchip MPLAB XC8 C Compiler v4.00 build 20260614213421 Og1 
+     1                           	processor	18F4520
+     2                           	fnconf	rparam,??,?,0
+     3                           	pagewidth 120
+     4                           	psect	smallconst,global,reloc=2,class=SMALLCONST,space=0,delta=1,noexec
+     5                           	psect	cinit,global,reloc=2,class=CODE,space=0,delta=1
+     6                           	psect	cstackCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     7                           	psect	text0,global,reloc=2,class=CODE,space=0,delta=1
+     8                           	psect	text1,global,reloc=2,class=CODE,space=0,delta=1
+     9                           	psect	text2,global,reloc=2,class=CODE,space=0,delta=1
+    10                           	psect	text3,global,reloc=2,class=CODE,space=0,delta=1
+    11                           	psect	text4,global,reloc=2,class=CODE,space=0,delta=1,group=1
+    12                           	psect	text5,global,reloc=2,class=CODE,space=0,delta=1,group=1
+    13                           	psect	text6,global,reloc=2,class=CODE,space=0,delta=1
+    14                           	psect	text7,global,reloc=2,class=CODE,space=0,delta=1
+    15                           	psect	text8,global,reloc=2,class=CODE,space=0,delta=1
+    16                           	psect	text9,global,reloc=2,class=CODE,space=0,delta=1
+    17                           	psect	intsave_regs,global,class=BIGRAM,space=1,delta=1,noexec
+    18                           	psect	rparam,global,class=COMRAM,space=1,delta=1,noexec
+    19                           	psect	idloc,global,abs,ovrld,class=IDLOC,space=5,delta=1,noexec
+    20                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=1,noexec
+    21   000000                     
+    22                           ; Generated 02/09/2026 GMT
+    23                           ; 
+    24                           ; Copyright (c) 2026 Microchip Technology Inc. and its subsidiaries.
+    25                           ; 
+    26                           ; Licensed under the Apache License, Version 2.0 (the "License");
+    27                           ; you may not use this file except in compliance with the License.
+    28                           ; You may obtain a copy of the License at
+    29                           ; 
+    30                           ;   http://www.apache.org/licenses/LICENSE-2.0
+    31                           ; 
+    32                           ; Unless required by applicable law or agreed to in writing, software
+    33                           ; distributed under the License is distributed on an "AS IS" BASIS,
+    34                           ; WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    35                           ; See the License for the specific language governing permissions and
+    36                           ; limitations under the License.
+    37                           ; 
+    38                           ; 
+    39                           ; Code-generator required, PIC18F4520 Definitions
+    40                           ; 
+    41                           ; SFR Addresses
+    42   000FE0                     bsr             equ	4064
+    43   000FE9                     fsr0            equ	4073
+    44   000FEA                     fsr0h           equ	4074
+    45   000FE9                     fsr0l           equ	4073
+    46   000FE1                     fsr1            equ	4065
+    47   000FE2                     fsr1h           equ	4066
+    48   000FE1                     fsr1l           equ	4065
+    49   000FD9                     fsr2            equ	4057
+    50   000FDA                     fsr2h           equ	4058
+    51   000FD9                     fsr2l           equ	4057
+    52   000FEF                     indf0           equ	4079
+    53   000FE7                     indf1           equ	4071
+    54   000FDF                     indf2           equ	4063
+    55   000FF2                     intcon          equ	4082
+    56   000000                     nvmcon          equ	0
+    57   000FF9                     pcl             equ	4089
+    58   000FFA                     pclath          equ	4090
+    59   000FFB                     pclatu          equ	4091
+    60   000FEB                     plusw0          equ	4075
+    61   000FE3                     plusw1          equ	4067
+    62   000FDB                     plusw2          equ	4059
+    63   000FED                     postdec0        equ	4077
+    64   000FE5                     postdec1        equ	4069
+    65   000FDD                     postdec2        equ	4061
+    66   000FEE                     postinc0        equ	4078
+    67   000FE6                     postinc1        equ	4070
+    68   000FDE                     postinc2        equ	4062
+    69   000FEC                     preinc0         equ	4076
+    70   000FE4                     preinc1         equ	4068
+    71   000FDC                     preinc2         equ	4060
+    72   000FF3                     prod            equ	4083
+    73   000FF4                     prodh           equ	4084
+    74   000FF3                     prodl           equ	4083
+    75   000FD8                     status          equ	4056
+    76   000FF5                     tablat          equ	4085
+    77   000FF6                     tblptr          equ	4086
+    78   000FF7                     tblptrh         equ	4087
+    79   000FF6                     tblptrl         equ	4086
+    80   000FF8                     tblptru         equ	4088
+    81   000FFD                     tosl            equ	4093
+    82   000FE8                     wreg            equ	4072
+    83   000F80                     PORTA           equ	3968	;# 
+    84   000F81                     PORTB           equ	3969	;# 
+    85   000F82                     PORTC           equ	3970	;# 
+    86   000F83                     PORTD           equ	3971	;# 
+    87   000F84                     PORTE           equ	3972	;# 
+    88   000F89                     LATA            equ	3977	;# 
+    89   000F8A                     LATB            equ	3978	;# 
+    90   000F8B                     LATC            equ	3979	;# 
+    91   000F8C                     LATD            equ	3980	;# 
+    92   000F8D                     LATE            equ	3981	;# 
+    93   000F92                     TRISA           equ	3986	;# 
+    94   000F92                     DDRA            equ	3986	;# 
+    95   000F93                     TRISB           equ	3987	;# 
+    96   000F93                     DDRB            equ	3987	;# 
+    97   000F94                     TRISC           equ	3988	;# 
+    98   000F94                     DDRC            equ	3988	;# 
+    99   000F95                     TRISD           equ	3989	;# 
+   100   000F95                     DDRD            equ	3989	;# 
+   101   000F96                     TRISE           equ	3990	;# 
+   102   000F96                     DDRE            equ	3990	;# 
+   103   000F9B                     OSCTUNE         equ	3995	;# 
+   104   000F9D                     PIE1            equ	3997	;# 
+   105   000F9E                     PIR1            equ	3998	;# 
+   106   000F9F                     IPR1            equ	3999	;# 
+   107   000FA0                     PIE2            equ	4000	;# 
+   108   000FA1                     PIR2            equ	4001	;# 
+   109   000FA2                     IPR2            equ	4002	;# 
+   110   000FA6                     EECON1          equ	4006	;# 
+   111   000FA7                     EECON2          equ	4007	;# 
+   112   000FA8                     EEDATA          equ	4008	;# 
+   113   000FA9                     EEADR           equ	4009	;# 
+   114   000FAB                     RCSTA           equ	4011	;# 
+   115   000FAB                     RCSTA1          equ	4011	;# 
+   116   000FAC                     TXSTA           equ	4012	;# 
+   117   000FAC                     TXSTA1          equ	4012	;# 
+   118   000FAD                     TXREG           equ	4013	;# 
+   119   000FAD                     TXREG1          equ	4013	;# 
+   120   000FAE                     RCREG           equ	4014	;# 
+   121   000FAE                     RCREG1          equ	4014	;# 
+   122   000FAF                     SPBRG           equ	4015	;# 
+   123   000FAF                     SPBRG1          equ	4015	;# 
+   124   000FB0                     SPBRGH          equ	4016	;# 
+   125   000FB1                     T3CON           equ	4017	;# 
+   126   000FB2                     TMR3            equ	4018	;# 
+   127   000FB2                     TMR3L           equ	4018	;# 
+   128   000FB3                     TMR3H           equ	4019	;# 
+   129   000FB4                     CMCON           equ	4020	;# 
+   130   000FB5                     CVRCON          equ	4021	;# 
+   131   000FB6                     ECCP1AS         equ	4022	;# 
+   132   000FB6                     ECCPAS          equ	4022	;# 
+   133   000FB7                     PWM1CON         equ	4023	;# 
+   134   000FB7                     ECCP1DEL        equ	4023	;# 
+   135   000FB8                     BAUDCON         equ	4024	;# 
+   136   000FB8                     BAUDCTL         equ	4024	;# 
+   137   000FBA                     CCP2CON         equ	4026	;# 
+   138   000FBB                     CCPR2           equ	4027	;# 
+   139   000FBB                     CCPR2L          equ	4027	;# 
+   140   000FBC                     CCPR2H          equ	4028	;# 
+   141   000FBD                     CCP1CON         equ	4029	;# 
+   142   000FBE                     CCPR1           equ	4030	;# 
+   143   000FBE                     CCPR1L          equ	4030	;# 
+   144   000FBF                     CCPR1H          equ	4031	;# 
+   145   000FC0                     ADCON2          equ	4032	;# 
+   146   000FC1                     ADCON1          equ	4033	;# 
+   147   000FC2                     ADCON0          equ	4034	;# 
+   148   000FC3                     ADRES           equ	4035	;# 
+   149   000FC3                     ADRESL          equ	4035	;# 
+   150   000FC4                     ADRESH          equ	4036	;# 
+   151   000FC5                     SSPCON2         equ	4037	;# 
+   152   000FC6                     SSPCON1         equ	4038	;# 
+   153   000FC7                     SSPSTAT         equ	4039	;# 
+   154   000FC8                     SSPADD          equ	4040	;# 
+   155   000FC9                     SSPBUF          equ	4041	;# 
+   156   000FCA                     T2CON           equ	4042	;# 
+   157   000FCB                     PR2             equ	4043	;# 
+   158   000FCB                     MEMCON          equ	4043	;# 
+   159   000FCC                     TMR2            equ	4044	;# 
+   160   000FCD                     T1CON           equ	4045	;# 
+   161   000FCE                     TMR1            equ	4046	;# 
+   162   000FCE                     TMR1L           equ	4046	;# 
+   163   000FCF                     TMR1H           equ	4047	;# 
+   164   000FD0                     RCON            equ	4048	;# 
+   165   000FD1                     WDTCON          equ	4049	;# 
+   166   000FD2                     HLVDCON         equ	4050	;# 
+   167   000FD2                     LVDCON          equ	4050	;# 
+   168   000FD3                     OSCCON          equ	4051	;# 
+   169   000FD5                     T0CON           equ	4053	;# 
+   170   000FD6                     TMR0            equ	4054	;# 
+   171   000FD6                     TMR0L           equ	4054	;# 
+   172   000FD7                     TMR0H           equ	4055	;# 
+   173   000FD8                     STATUS          equ	4056	;# 
+   174   000FD9                     FSR2            equ	4057	;# 
+   175   000FD9                     FSR2L           equ	4057	;# 
+   176   000FDA                     FSR2H           equ	4058	;# 
+   177   000FDB                     PLUSW2          equ	4059	;# 
+   178   000FDC                     PREINC2         equ	4060	;# 
+   179   000FDD                     POSTDEC2        equ	4061	;# 
+   180   000FDE                     POSTINC2        equ	4062	;# 
+   181   000FDF                     INDF2           equ	4063	;# 
+   182   000FE0                     BSR             equ	4064	;# 
+   183   000FE1                     FSR1            equ	4065	;# 
+   184   000FE1                     FSR1L           equ	4065	;# 
+   185   000FE2                     FSR1H           equ	4066	;# 
+   186   000FE3                     PLUSW1          equ	4067	;# 
+   187   000FE4                     PREINC1         equ	4068	;# 
+   188   000FE5                     POSTDEC1        equ	4069	;# 
+   189   000FE6                     POSTINC1        equ	4070	;# 
+   190   000FE7                     INDF1           equ	4071	;# 
+   191   000FE8                     WREG            equ	4072	;# 
+   192   000FE9                     FSR0            equ	4073	;# 
+   193   000FE9                     FSR0L           equ	4073	;# 
+   194   000FEA                     FSR0H           equ	4074	;# 
+   195   000FEB                     PLUSW0          equ	4075	;# 
+   196   000FEC                     PREINC0         equ	4076	;# 
+   197   000FED                     POSTDEC0        equ	4077	;# 
+   198   000FEE                     POSTINC0        equ	4078	;# 
+   199   000FEF                     INDF0           equ	4079	;# 
+   200   000FF0                     INTCON3         equ	4080	;# 
+   201   000FF1                     INTCON2         equ	4081	;# 
+   202   000FF2                     INTCON          equ	4082	;# 
+   203   000FF3                     PROD            equ	4083	;# 
+   204   000FF3                     PRODL           equ	4083	;# 
+   205   000FF4                     PRODH           equ	4084	;# 
+   206   000FF5                     TABLAT          equ	4085	;# 
+   207   000FF6                     TBLPTR          equ	4086	;# 
+   208   000FF6                     TBLPTRL         equ	4086	;# 
+   209   000FF7                     TBLPTRH         equ	4087	;# 
+   210   000FF8                     TBLPTRU         equ	4088	;# 
+   211   000FF9                     PCLAT           equ	4089	;# 
+   212   000FF9                     PC              equ	4089	;# 
+   213   000FF9                     PCL             equ	4089	;# 
+   214   000FFA                     PCLATH          equ	4090	;# 
+   215   000FFB                     PCLATU          equ	4091	;# 
+   216   000FFC                     STKPTR          equ	4092	;# 
+   217   000FFD                     TOS             equ	4093	;# 
+   218   000FFD                     TOSL            equ	4093	;# 
+   219   000FFE                     TOSH            equ	4094	;# 
+   220   000FFF                     TOSU            equ	4095	;# 
+   221   000F8C                     _LATDbits       set	3980
+   222   000F8C                     _LATD           set	3980
+   223   000F95                     _TRISDbits      set	3989
+   224   000F92                     _TRISAbits      set	3986
+   225   000F94                     _TRISCbits      set	3988
+   226   000FD3                     _OSCCON         set	4051
+   227   000FC3                     _ADRESL         set	4035
+   228   000FC4                     _ADRESH         set	4036
+   229   000FC2                     _ADCON0bits     set	4034
+   230   000FC0                     _ADCON2         set	4032
+   231   000FC1                     _ADCON1         set	4033
+   232   000FAD                     _TXREG          set	4013
+   233   000FAB                     _RCSTAbits      set	4011
+   234   000FAC                     _TXSTAbits      set	4012
+   235   000FAF                     _SPBRG          set	4015
+   236   000FD5                     _T0CONbits      set	4053
+   237   000FD6                     _TMR0L          set	4054
+   238   000FD7                     _TMR0H          set	4055
+   239   000FD5                     _T0CON          set	4053
+   240   000FF2                     _INTCONbits     set	4082
+   241                           
+   242                           	psect	smallconst
+   243   000600                     __psmallconst:
+   244                           	callstack 0
+   245   000600  00                 	db	0
+   246   000601                     STR_1:
+   247   000601  0D                 	db	13
+   248   000602  0A                 	db	10
+   249   000603  47                 	db	71	;'G'
+   250   000604  59                 	db	89	;'Y'
+   251   000605  2D                 	db	45
+   252   000606  36                 	db	54	;'6'
+   253   000607  31                 	db	49	;'1'
+   254   000608  20                 	db	32
+   255   000609  58                 	db	88	;'X'
+   256   00060A  59                 	db	89	;'Y'
+   257   00060B  5A                 	db	90	;'Z'
+   258   00060C  20                 	db	32
+   259   00060D  26                 	db	38
+   260   00060E  20                 	db	32
+   261   00060F  4C                 	db	76	;'L'
+   262   000610  45                 	db	69	;'E'
+   263   000611  44                 	db	68	;'D'
+   264   000612  20                 	db	32
+   265   000613  44                 	db	68	;'D'
+   266   000614  69                 	db	105	;'i'
+   267   000615  72                 	db	114	;'r'
+   268   000616  65                 	db	101	;'e'
+   269   000617  63                 	db	99	;'c'
+   270   000618  74                 	db	116	;'t'
+   271   000619  69                 	db	105	;'i'
+   272   00061A  6F                 	db	111	;'o'
+   273   00061B  6E                 	db	110	;'n'
+   274   00061C  20                 	db	32
+   275   00061D  54                 	db	84	;'T'
+   276   00061E  65                 	db	101	;'e'
+   277   00061F  73                 	db	115	;'s'
+   278   000620  74                 	db	116	;'t'
+   279   000621  20                 	db	32
+   280   000622  53                 	db	83	;'S'
+   281   000623  74                 	db	116	;'t'
+   282   000624  61                 	db	97	;'a'
+   283   000625  72                 	db	114	;'r'
+   284   000626  74                 	db	116	;'t'
+   285   000627  65                 	db	101	;'e'
+   286   000628  64                 	db	100	;'d'
+   287   000629  0D                 	db	13
+   288   00062A  0A                 	db	10
+   289   00062B  00                 	db	0
+   290   00062C                     STR_5:
+   291   00062C  20                 	db	32
+   292   00062D  20                 	db	32
+   293   00062E  7C                 	db	124
+   294   00062F  20                 	db	32
+   295   000630  20                 	db	32
+   296   000631  44                 	db	68	;'D'
+   297   000632  45                 	db	69	;'E'
+   298   000633  4C                 	db	76	;'L'
+   299   000634  54                 	db	84	;'T'
+   300   000635  41                 	db	65	;'A'
+   301   000636  20                 	db	32
+   302   000637  64                 	db	100	;'d'
+   303   000638  58                 	db	88	;'X'
+   304   000639  3A                 	db	58	;':'
+   305   00063A  00                 	db	0
+   306   00063B                     STR_2:
+   307   00063B  52                 	db	82	;'R'
+   308   00063C  41                 	db	65	;'A'
+   309   00063D  57                 	db	87	;'W'
+   310   00063E  20                 	db	32
+   311   00063F  58                 	db	88	;'X'
+   312   000640  3A                 	db	58	;':'
+   313   000641  00                 	db	0
+   314   000642                     STR_6:
+   315   000642  20                 	db	32
+   316   000643  64                 	db	100	;'d'
+   317   000644  59                 	db	89	;'Y'
+   318   000645  3A                 	db	58	;':'
+   319   000646  00                 	db	0
+   320   000647                     STR_7:
+   321   000647  20                 	db	32
+   322   000648  64                 	db	100	;'d'
+   323   000649  5A                 	db	90	;'Z'
+   324   00064A  3A                 	db	58	;':'
+   325   00064B  00                 	db	0
+   326   00064C                     STR_3:
+   327   00064C  20                 	db	32
+   328   00064D  59                 	db	89	;'Y'
+   329   00064E  3A                 	db	58	;':'
+   330   00064F  00                 	db	0
+   331   000650                     STR_4:
+   332   000650  20                 	db	32
+   333   000651  5A                 	db	90	;'Z'
+   334   000652  3A                 	db	58	;':'
+   335   000653  00                 	db	0
+   336   000629                     STR_8           equ	STR_1+40
+   337   000654  00                 	db	0	; dummy byte at the end
+   338   000600                     __smallconst    set	__psmallconst
+   339   000600                     __mediumconst   set	__psmallconst
+   340   000001                     __activetblptr  equ	1
+   341                           
+   342                           ; #config settings
+   343                           
+   344                           	psect	cinit
+   345   000AFA                     __pcinit:
+   346                           	callstack 0
+   347   000AFA                     start_initialization:
+   348                           	callstack 0
+   349   000AFA                     __initialization:
+   350                           	callstack 0
+   351   000AFA                     end_of_initialization:
+   352                           	callstack 0
+   353   000AFA                     __end_of__initialization:
+   354                           	callstack 0
+   355   000AFA  0E00               	movlw	low (__Lsmallconst shr (0+16))
+   356   000AFC  6EF8               	movwf	tblptru,c
+   357   000AFE  0E06               	movlw	high __Lsmallconst
+   358   000B00  6EF7               	movwf	tblptrh,c
+   359   000B02  0100               	movlb	0
+   360   000B04  EF2B  F003         	goto	_main	;jump to C main() function
+   361                           
+   362                           	psect	cstackCOMRAM
+   363   000001                     __pcstackCOMRAM:
+   364                           	callstack 0
+   365   000001                     ?___awdiv:
+   366                           	callstack 0
+   367   000001                     ?___awmod:
+   368                           	callstack 0
+   369   000001                     ?_GY61_ReadChannel:
+   370                           	callstack 0
+   371   000001                     UART_WriteChar@c:
+   372                           	callstack 0
+   373   000001                     delay_ms_T0@ms:
+   374                           	callstack 0
+   375   000001                     ___awdiv@dividend:
+   376                           	callstack 0
+   377   000001                     ___awmod@dividend:
+   378                           	callstack 0
+   379   000001                     
+   380                           ; 1 bytes @ 0x0
+   381   000001                     	ds	1
+   382   000002                     UART_WriteString@str:
+   383                           	callstack 0
+   384                           
+   385                           ; 1 bytes @ 0x1
+   386   000002                     	ds	1
+   387   000003                     ___awdiv@divisor:
+   388                           	callstack 0
+   389   000003                     ___awmod@divisor:
+   390                           	callstack 0
+   391   000003                     ??_GY61_ReadChannel:
+   392                           
+   393                           ; 1 bytes @ 0x2
+   394   000003                     	ds	2
+   395   000005                     GY61_ReadChannel@channel:
+   396                           	callstack 0
+   397   000005                     ___awdiv@counter:
+   398                           	callstack 0
+   399   000005                     ___awmod@counter:
+   400                           	callstack 0
+   401   000005                     
+   402                           ; 1 bytes @ 0x4
+   403   000005                     	ds	1
+   404   000006                     GY61_ReadChannel@i:
+   405                           	callstack 0
+   406   000006                     ___awdiv@sign:
+   407                           	callstack 0
+   408   000006                     ___awmod@sign:
+   409                           	callstack 0
+   410                           
+   411                           ; 1 bytes @ 0x5
+   412   000006                     	ds	1
+   413   000007                     ___awdiv@quotient:
+   414                           	callstack 0
+   415                           
+   416                           ; 2 bytes @ 0x6
+   417   000007                     	ds	2
+   418   000009                     UART_WriteInt@val:
+   419                           	callstack 0
+   420                           
+   421                           ; 2 bytes @ 0x8
+   422   000009                     	ds	2
+   423   00000B                     UART_WriteInt@buf:
+   424                           	callstack 0
+   425   00000B                     
+   426                           ; 1 bytes @ 0xA
+   427   00000B                     	ds	7
+   428   000012                     UART_WriteInt@i:
+   429                           	callstack 0
+   430                           
+   431                           ; 1 bytes @ 0x11
+   432   000012                     	ds	1
+   433   000013                     main@dx:
+   434                           	callstack 0
+   435   000013                     
+   436                           ; 1 bytes @ 0x12
+   437   000013                     	ds	2
+   438   000015                     main@raw_x:
+   439                           	callstack 0
+   440                           
+   441                           ; 2 bytes @ 0x14
+   442   000015                     	ds	2
+   443   000017                     main@raw_y:
+   444                           	callstack 0
+   445                           
+   446                           ; 2 bytes @ 0x16
+   447   000017                     	ds	2
+   448   000019                     main@raw_z:
+   449                           	callstack 0
+   450                           
+   451                           ; 2 bytes @ 0x18
+   452   000019                     	ds	2
+   453   00001B                     main@dy:
+   454                           	callstack 0
+   455                           
+   456                           ; 2 bytes @ 0x1A
+   457   00001B                     	ds	2
+   458   00001D                     main@dz:
+   459                           	callstack 0
+   460                           
+   461                           ; 2 bytes @ 0x1C
+   462   00001D                     	ds	2
+   463                           
+   464 ;;
+   465 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   466 ;;
+   467 ;; *************** function _main *****************
+   468 ;; Defined at:
+   469 ;;		line 100 in file "accelotest.c"
+   470 ;; Parameters:    Size  Location     Type
+   471 ;;		None
+   472 ;; Auto vars:     Size  Location     Type
+   473 ;;  dz              2   28[COMRAM] int 
+   474 ;;  dy              2   26[COMRAM] int 
+   475 ;;  raw_z           2   24[COMRAM] int 
+   476 ;;  raw_y           2   22[COMRAM] int 
+   477 ;;  raw_x           2   20[COMRAM] int 
+   478 ;;  dx              2   18[COMRAM] int 
+   479 ;; Return value:  Size  Location     Type
+   480 ;;                  1    wreg      void 
+   481 ;; Registers used:
+   482 ;;		wreg, fsr2l, fsr2h, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+   483 ;; Tracked objects:
+   484 ;;		On entry : 0/0
+   485 ;;		On exit  : 0/0
+   486 ;;		Unchanged: 0/0
+   487 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+   488 ;;      Params:         0       0       0       0       0       0       0
+   489 ;;      Locals:        12       0       0       0       0       0       0
+   490 ;;      Temps:          0       0       0       0       0       0       0
+   491 ;;      Totals:        12       0       0       0       0       0       0
+   492 ;;Total ram usage:       12 bytes
+   493 ;; Hardware stack levels required when called: 2
+   494 ;; This function calls:
+   495 ;;		_GY61_Init
+   496 ;;		_GY61_ReadChannel
+   497 ;;		_UART_Init
+   498 ;;		_UART_WriteInt
+   499 ;;		_UART_WriteString
+   500 ;;		_delay_ms_T0
+   501 ;; This function is called by:
+   502 ;;		Startup code after reset
+   503 ;; This function uses a non-reentrant model
+   504 ;;
+   505                           
+   506                           	psect	text0
+   507   000656                     __ptext0:
+   508                           	callstack 0
+   509   000656                     _main:
+   510                           	callstack 29
+   511   000656                     
+   512                           ;accelotest.c: 101:     delay_ms_T0(200);
+   513   000656  0E72               	movlw	114
+   514   000658  6ED3               	movwf	211,c	;volatile
+   515   00065A                     
+   516                           ;accelotest.c: 103: 
+   517   00065A  EC6B  F005         	call	_UART_Init	;wreg free
+   518   00065E                     
+   519                           ;accelotest.c: 104:     while (1) {
+   520   00065E  EC74  F005         	call	_GY61_Init	;wreg free
+   521   000662                     
+   522                           ;accelotest.c: 107:         int raw_z = (int)GY61_ReadChannel(2);
+   523   000662  9095               	bcf	149,0,c	;volatile
+   524   000664                     
+   525                           ;accelotest.c: 108: 
+   526   000664  9295               	bcf	149,1,c	;volatile
+   527   000666                     
+   528                           ;accelotest.c: 109: 
+   529   000666  9495               	bcf	149,2,c	;volatile
+   530   000668                     
+   531                           ;accelotest.c: 110:         int dx = raw_x - 410;
+   532   000668  9695               	bcf	149,3,c	;volatile
+   533   00066A                     
+   534                           ;accelotest.c: 111:         int dy = raw_y - 340;
+   535   00066A  0EF0               	movlw	240
+   536   00066C  168C               	andwf	140,f,c	;volatile
+   537   00066E                     
+   538                           ;accelotest.c: 113: 
+   539   00066E  6A02               	clrf	(delay_ms_T0@ms+1)^0,c
+   540   000670  0EC8               	movlw	200
+   541   000672  6E01               	movwf	delay_ms_T0@ms^0,c
+   542   000674  EC2A  F005         	call	_delay_ms_T0	;wreg free
+   543   000678                     
+   544                           ;accelotest.c: 114:         UART_WriteString("RAW X:");
+   545   000678  0E01               	movlw	low STR_1
+   546   00067A  6E02               	movwf	UART_WriteString@str^0,c
+   547   00067C  EC4A  F005         	call	_UART_WriteString	;wreg free
+   548   000680                     l1276:
+   549                           
+   550                           ;accelotest.c: 117:         UART_WriteInt(raw_y);
+   551   000680  0E00               	movlw	0
+   552   000682  ECFD  F004         	call	_GY61_ReadChannel
+   553   000686  C001  F015         	movff	?_GY61_ReadChannel,main@raw_x
+   554   00068A  C002  F016         	movff	?_GY61_ReadChannel+1,main@raw_x+1
+   555   00068E                     
+   556                           ;accelotest.c: 118:         UART_WriteString(" Z:");
+   557   00068E  0E01               	movlw	1
+   558   000690  ECFD  F004         	call	_GY61_ReadChannel
+   559   000694  C001  F017         	movff	?_GY61_ReadChannel,main@raw_y
+   560   000698  C002  F018         	movff	?_GY61_ReadChannel+1,main@raw_y+1
+   561   00069C                     
+   562                           ;accelotest.c: 119:         UART_WriteInt(raw_z);
+   563   00069C  0E02               	movlw	2
+   564   00069E  ECFD  F004         	call	_GY61_ReadChannel
+   565   0006A2  C001  F019         	movff	?_GY61_ReadChannel,main@raw_z
+   566   0006A6  C002  F01A         	movff	?_GY61_ReadChannel+1,main@raw_z+1
+   567   0006AA                     
+   568                           ;accelotest.c: 122:         UART_WriteInt(dx);
+   569   0006AA  0E66               	movlw	102
+   570   0006AC  2415               	addwf	main@raw_x^0,w,c
+   571   0006AE  6E13               	movwf	main@dx^0,c
+   572   0006B0  0EFE               	movlw	254
+   573   0006B2  2016               	addwfc	(main@raw_x+1)^0,w,c
+   574   0006B4  6E14               	movwf	(main@dx+1)^0,c
+   575   0006B6                     
+   576                           ;accelotest.c: 123:         UART_WriteString(" dY:");
+   577   0006B6  0EAC               	movlw	172
+   578   0006B8  2417               	addwf	main@raw_y^0,w,c
+   579   0006BA  6E1B               	movwf	main@dy^0,c
+   580   0006BC  0EFE               	movlw	254
+   581   0006BE  2018               	addwfc	(main@raw_y+1)^0,w,c
+   582   0006C0  6E1C               	movwf	(main@dy+1)^0,c
+   583   0006C2                     
+   584                           ;accelotest.c: 124:         UART_WriteInt(dy);
+   585   0006C2  0EAC               	movlw	172
+   586   0006C4  2419               	addwf	main@raw_z^0,w,c
+   587   0006C6  6E1D               	movwf	main@dz^0,c
+   588   0006C8  0EFE               	movlw	254
+   589   0006CA  201A               	addwfc	(main@raw_z+1)^0,w,c
+   590   0006CC  6E1E               	movwf	(main@dz+1)^0,c
+   591   0006CE                     
+   592                           ;accelotest.c: 126:         UART_WriteInt(dz);
+   593   0006CE  0E3B               	movlw	low STR_2
+   594   0006D0  6E02               	movwf	UART_WriteString@str^0,c
+   595   0006D2  EC4A  F005         	call	_UART_WriteString	;wreg free
+   596   0006D6                     
+   597                           ;accelotest.c: 127:         UART_WriteString("\r\n");
+   598   0006D6  C015  F009         	movff	main@raw_x,UART_WriteInt@val
+   599   0006DA  C016  F00A         	movff	main@raw_x+1,UART_WriteInt@val+1
+   600   0006DE  EC4B  F004         	call	_UART_WriteInt	;wreg free
+   601   0006E2                     
+   602                           ;accelotest.c: 128: 
+   603   0006E2  0E4C               	movlw	low STR_3
+   604   0006E4  6E02               	movwf	UART_WriteString@str^0,c
+   605   0006E6  EC4A  F005         	call	_UART_WriteString	;wreg free
+   606   0006EA                     
+   607                           ;accelotest.c: 129: 
+   608   0006EA  C017  F009         	movff	main@raw_y,UART_WriteInt@val
+   609   0006EE  C018  F00A         	movff	main@raw_y+1,UART_WriteInt@val+1
+   610   0006F2  EC4B  F004         	call	_UART_WriteInt	;wreg free
+   611   0006F6                     
+   612                           ;accelotest.c: 130:         if (dy <= -20) {
+   613   0006F6  0E50               	movlw	low STR_4
+   614   0006F8  6E02               	movwf	UART_WriteString@str^0,c
+   615   0006FA  EC4A  F005         	call	_UART_WriteString	;wreg free
+   616   0006FE                     
+   617                           ;accelotest.c: 131:             LATDbits.LATD0 = 1;
+   618   0006FE  C019  F009         	movff	main@raw_z,UART_WriteInt@val
+   619   000702  C01A  F00A         	movff	main@raw_z+1,UART_WriteInt@val+1
+   620   000706  EC4B  F004         	call	_UART_WriteInt	;wreg free
+   621   00070A                     
+   622                           ;accelotest.c: 133:             LATDbits.LATD0 = 0;
+   623   00070A  0E2C               	movlw	low STR_5
+   624   00070C  6E02               	movwf	UART_WriteString@str^0,c
+   625   00070E  EC4A  F005         	call	_UART_WriteString	;wreg free
+   626   000712                     
+   627                           ;accelotest.c: 134:         }
+   628   000712  C013  F009         	movff	main@dx,UART_WriteInt@val
+   629   000716  C014  F00A         	movff	main@dx+1,UART_WriteInt@val+1
+   630   00071A  EC4B  F004         	call	_UART_WriteInt	;wreg free
+   631   00071E                     
+   632                           ;accelotest.c: 135: 
+   633   00071E  0E42               	movlw	low STR_6
+   634   000720  6E02               	movwf	UART_WriteString@str^0,c
+   635   000722  EC4A  F005         	call	_UART_WriteString	;wreg free
+   636   000726                     
+   637                           ;accelotest.c: 136: 
+   638   000726  C01B  F009         	movff	main@dy,UART_WriteInt@val
+   639   00072A  C01C  F00A         	movff	main@dy+1,UART_WriteInt@val+1
+   640   00072E  EC4B  F004         	call	_UART_WriteInt	;wreg free
+   641   000732                     
+   642                           ;accelotest.c: 137:         if (dz <= -35) {
+   643   000732  0E47               	movlw	low STR_7
+   644   000734  6E02               	movwf	UART_WriteString@str^0,c
+   645   000736  EC4A  F005         	call	_UART_WriteString	;wreg free
+   646   00073A                     
+   647                           ;accelotest.c: 138: 
+   648   00073A  C01D  F009         	movff	main@dz,UART_WriteInt@val
+   649   00073E  C01E  F00A         	movff	main@dz+1,UART_WriteInt@val+1
+   650   000742  EC4B  F004         	call	_UART_WriteInt	;wreg free
+   651   000746                     
+   652                           ;accelotest.c: 139:             LATDbits.LATD3 = 1;
+   653   000746  0E29               	movlw	low (STR_1+40)
+   654   000748  6E02               	movwf	UART_WriteString@str^0,c
+   655   00074A  EC4A  F005         	call	_UART_WriteString	;wreg free
+   656   00074E                     
+   657                           ;accelotest.c: 142:         } else if (dz >= 60) {
+   658   00074E  AE1C               	btfss	(main@dy+1)^0,7,c
+   659   000750  EFB3  F003         	goto	u491
+   660   000754  0EED               	movlw	237
+   661   000756  5C1B               	subwf	main@dy^0,w,c
+   662   000758  0EFF               	movlw	255
+   663   00075A  581C               	subwfb	(main@dy+1)^0,w,c
+   664   00075C  B0D8               	btfsc	status,0,c
+   665   00075E  EFB3  F003         	goto	u491
+   666   000762  EFB5  F003         	goto	u490
+   667   000766                     u491:
+   668   000766  EFB8  F003         	goto	l92
+   669   00076A                     u490:
+   670   00076A                     
+   671                           ;accelotest.c: 143: 
+   672   00076A  808C               	bsf	140,0,c	;volatile
+   673                           
+   674                           ;accelotest.c: 144:             LATDbits.LATD3 = 0;
+   675   00076C  EFB9  F003         	goto	l1318
+   676   000770                     l92:
+   677                           
+   678                           ;accelotest.c: 145:             LATDbits.LATD2 = 0;
+   679   000770  908C               	bcf	140,0,c	;volatile
+   680   000772                     l1318:
+   681                           
+   682                           ;accelotest.c: 149:             LATDbits.LATD3 = 0;
+   683   000772  AE1E               	btfss	(main@dz+1)^0,7,c
+   684   000774  EFC5  F003         	goto	u501
+   685   000778  0EDE               	movlw	222
+   686   00077A  5C1D               	subwf	main@dz^0,w,c
+   687   00077C  0EFF               	movlw	255
+   688   00077E  581E               	subwfb	(main@dz+1)^0,w,c
+   689   000780  B0D8               	btfsc	status,0,c
+   690   000782  EFC5  F003         	goto	u501
+   691   000786  EFC7  F003         	goto	u500
+   692   00078A                     u501:
+   693   00078A  EFCC  F003         	goto	l1322
+   694   00078E                     u500:
+   695   00078E                     
+   696                           ;accelotest.c: 151:             LATDbits.LATD1 = 0;
+   697   00078E  868C               	bsf	140,3,c	;volatile
+   698                           
+   699                           ;accelotest.c: 152:         }
+   700   000790  948C               	bcf	140,2,c	;volatile
+   701                           
+   702                           ;accelotest.c: 153: 
+   703   000792  928C               	bcf	140,1,c	;volatile
+   704                           
+   705                           ;accelotest.c: 154:         delay_ms_T0(150);
+   706   000794  EFE2  F003         	goto	l1326
+   707   000798                     l1322:
+   708   000798  BE1E               	btfsc	(main@dz+1)^0,7,c
+   709   00079A  EFD8  F003         	goto	u511
+   710   00079E  501E               	movf	(main@dz+1)^0,w,c
+   711   0007A0  E109               	bnz	u510
+   712   0007A2  0E3C               	movlw	60
+   713   0007A4  5C1D               	subwf	main@dz^0,w,c
+   714   0007A6  A0D8               	btfss	status,0,c
+   715   0007A8  EFD8  F003         	goto	u511
+   716   0007AC  EFDA  F003         	goto	u510
+   717   0007B0                     u511:
+   718   0007B0  EFDF  F003         	goto	l96
+   719   0007B4                     u510:
+   720   0007B4                     
+   721                           ;accelotest.c: 156: }
+   722   0007B4  968C               	bcf	140,3,c	;volatile
+   723   0007B6  948C               	bcf	140,2,c	;volatile
+   724   0007B8  828C               	bsf	140,1,c	;volatile
+   725   0007BA  EFE2  F003         	goto	l1326
+   726   0007BE                     l96:
+   727   0007BE  968C               	bcf	140,3,c	;volatile
+   728   0007C0  848C               	bsf	140,2,c	;volatile
+   729   0007C2  928C               	bcf	140,1,c	;volatile
+   730   0007C4                     l1326:
+   731   0007C4  6A02               	clrf	(delay_ms_T0@ms+1)^0,c
+   732   0007C6  0E96               	movlw	150
+   733   0007C8  6E01               	movwf	delay_ms_T0@ms^0,c
+   734   0007CA  EC2A  F005         	call	_delay_ms_T0	;wreg free
+   735   0007CE  EF40  F003         	goto	l1276
+   736   0007D2  EFDE  F03E         	goto	start
+   737   0007D6                     __end_of_main:
+   738                           	callstack 0
+   739                           
+   740 ;; *************** function _delay_ms_T0 *****************
+   741 ;; Defined at:
+   742 ;;		line 19 in file "accelotest.c"
+   743 ;; Parameters:    Size  Location     Type
+   744 ;;  ms              2    0[COMRAM] unsigned int 
+   745 ;; Auto vars:     Size  Location     Type
+   746 ;;		None
+   747 ;; Return value:  Size  Location     Type
+   748 ;;                  1    wreg      void 
+   749 ;; Registers used:
+   750 ;;		wreg, status,2, status,0
+   751 ;; Tracked objects:
+   752 ;;		On entry : 0/0
+   753 ;;		On exit  : 0/0
+   754 ;;		Unchanged: 0/0
+   755 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+   756 ;;      Params:         2       0       0       0       0       0       0
+   757 ;;      Locals:         0       0       0       0       0       0       0
+   758 ;;      Temps:          0       0       0       0       0       0       0
+   759 ;;      Totals:         2       0       0       0       0       0       0
+   760 ;;Total ram usage:        2 bytes
+   761 ;; Hardware stack levels used: 1
+   762 ;; This function calls:
+   763 ;;		Nothing
+   764 ;; This function is called by:
+   765 ;;		_main
+   766 ;; This function uses a non-reentrant model
+   767 ;;
+   768                           
+   769                           	psect	text1
+   770   000A54                     __ptext1:
+   771                           	callstack 0
+   772   000A54                     _delay_ms_T0:
+   773                           	callstack 30
+   774   000A54                     
+   775                           ;accelotest.c: 20: 
+   776   000A54  0E01               	movlw	1
+   777   000A56  6ED5               	movwf	213,c	;volatile
+   778                           
+   779                           ;accelotest.c: 21: 
+   780   000A58  EF3C  F005         	goto	l1206
+   781   000A5C                     l1200:
+   782                           
+   783                           ;accelotest.c: 22: void UART_Init(void) {
+   784   000A5C  0EFE               	movlw	254
+   785   000A5E  6ED7               	movwf	215,c	;volatile
+   786                           
+   787                           ;accelotest.c: 23:     TRISCbits.TRISC6 = 0;
+   788   000A60  0E0C               	movlw	12
+   789   000A62  6ED6               	movwf	214,c	;volatile
+   790   000A64                     
+   791                           ;accelotest.c: 24:     TRISCbits.TRISC7 = 1;
+   792   000A64  94F2               	bcf	242,2,c	;volatile
+   793   000A66                     
+   794                           ;accelotest.c: 25:     SPBRG = 51;
+   795   000A66  8ED5               	bsf	213,7,c	;volatile
+   796   000A68                     l45:
+   797   000A68  A4F2               	btfss	242,2,c	;volatile
+   798   000A6A  EF39  F005         	goto	u391
+   799   000A6E  EF3B  F005         	goto	u390
+   800   000A72                     u391:
+   801   000A72  EF34  F005         	goto	l45
+   802   000A76                     u390:
+   803   000A76                     
+   804                           ;accelotest.c: 27:     TXSTAbits.SYNC = 0;
+   805   000A76  9ED5               	bcf	213,7,c	;volatile
+   806   000A78                     l1206:
+   807                           
+   808                           ;accelotest.c: 21: 
+   809   000A78  0601               	decf	delay_ms_T0@ms^0,f,c
+   810   000A7A  A0D8               	btfss	status,0,c
+   811   000A7C  0602               	decf	(delay_ms_T0@ms+1)^0,f,c
+   812   000A7E  2801               	incf	delay_ms_T0@ms^0,w,c
+   813   000A80  E106               	bnz	u401
+   814   000A82  2802               	incf	(delay_ms_T0@ms+1)^0,w,c
+   815   000A84  A4D8               	btfss	status,2,c
+   816   000A86  EF47  F005         	goto	u401
+   817   000A8A  EF49  F005         	goto	u400
+   818   000A8E                     u401:
+   819   000A8E  EF2E  F005         	goto	l1200
+   820   000A92                     u400:
+   821   000A92  0012               	return		;funcret
+   822   000A94                     __end_of_delay_ms_T0:
+   823                           	callstack 0
+   824                           
+   825 ;; *************** function _UART_WriteString *****************
+   826 ;; Defined at:
+   827 ;;		line 49 in file "accelotest.c"
+   828 ;; Parameters:    Size  Location     Type
+   829 ;;  str             1    1[COMRAM] PTR const unsigned char 
+   830 ;;		 -> STR_8(3), STR_7(5), STR_6(5), STR_5(15), 
+   831 ;;		 -> STR_4(4), STR_3(4), STR_2(7), STR_1(43), 
+   832 ;; Auto vars:     Size  Location     Type
+   833 ;;		None
+   834 ;; Return value:  Size  Location     Type
+   835 ;;                  1    wreg      void 
+   836 ;; Registers used:
+   837 ;;		wreg, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+   838 ;; Tracked objects:
+   839 ;;		On entry : 0/0
+   840 ;;		On exit  : 0/0
+   841 ;;		Unchanged: 0/0
+   842 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+   843 ;;      Params:         1       0       0       0       0       0       0
+   844 ;;      Locals:         0       0       0       0       0       0       0
+   845 ;;      Temps:          0       0       0       0       0       0       0
+   846 ;;      Totals:         1       0       0       0       0       0       0
+   847 ;;Total ram usage:        1 bytes
+   848 ;; Hardware stack levels used: 1
+   849 ;; Hardware stack levels required when called: 1
+   850 ;; This function calls:
+   851 ;;		_UART_WriteChar
+   852 ;; This function is called by:
+   853 ;;		_main
+   854 ;; This function uses a non-reentrant model
+   855 ;;
+   856                           
+   857                           	psect	text2
+   858   000A94                     __ptext2:
+   859                           	callstack 0
+   860   000A94                     _UART_WriteString:
+   861                           	callstack 29
+   862   000A94                     
+   863                           ;accelotest.c: 50:     }
+   864   000A94  EF53  F005         	goto	l1214
+   865   000A98                     l1210:
+   866                           
+   867                           ;accelotest.c: 51:     if (val == 0) {
+   868   000A98  C002  FFF6         	movff	UART_WriteString@str,tblptrl
+   869   000A9C                     	if	0	;There is only one active tblptr byte
+   870   000A9C                     	endif
+   871   000A9C                     	if	0	;tblptru may be non-zero
+   872   000A9C                     	endif
+   873   000A9C                     	if	0	;tblptru may be non-zero
+   874   000A9C                     	endif
+   875   000A9C  0008               	tblrd		*
+   876   000A9E  50F5               	movf	tablat,w,c
+   877   000AA0  EC60  F005         	call	_UART_WriteChar
+   878   000AA4  2A02               	incf	UART_WriteString@str^0,f,c
+   879   000AA6                     l1214:
+   880                           
+   881                           ;accelotest.c: 50:     }
+   882   000AA6  C002  FFF6         	movff	UART_WriteString@str,tblptrl
+   883   000AAA                     	if	0	;There is only one active tblptr byte
+   884   000AAA                     	endif
+   885   000AAA                     	if	0	;tblptru may be non-zero
+   886   000AAA                     	endif
+   887   000AAA                     	if	0	;tblptru may be non-zero
+   888   000AAA                     	endif
+   889   000AAA  0008               	tblrd		*
+   890   000AAC  50F5               	movf	tablat,w,c
+   891   000AAE  0900               	iorlw	0
+   892   000AB0  A4D8               	btfss	status,2,c
+   893   000AB2  EF5D  F005         	goto	u411
+   894   000AB6  EF5F  F005         	goto	u410
+   895   000ABA                     u411:
+   896   000ABA  EF4C  F005         	goto	l1210
+   897   000ABE                     u410:
+   898   000ABE  0012               	return		;funcret
+   899   000AC0                     __end_of_UART_WriteString:
+   900                           	callstack 0
+   901                           
+   902 ;; *************** function _UART_WriteInt *****************
+   903 ;; Defined at:
+   904 ;;		line 55 in file "accelotest.c"
+   905 ;; Parameters:    Size  Location     Type
+   906 ;;  val             2    8[COMRAM] int 
+   907 ;; Auto vars:     Size  Location     Type
+   908 ;;  buf             7   10[COMRAM] unsigned char [7]
+   909 ;;  i               1   17[COMRAM] unsigned char 
+   910 ;; Return value:  Size  Location     Type
+   911 ;;                  1    wreg      void 
+   912 ;; Registers used:
+   913 ;;		wreg, fsr2l, fsr2h, status,2, status,0, cstack
+   914 ;; Tracked objects:
+   915 ;;		On entry : 0/0
+   916 ;;		On exit  : 0/0
+   917 ;;		Unchanged: 0/0
+   918 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+   919 ;;      Params:         2       0       0       0       0       0       0
+   920 ;;      Locals:         8       0       0       0       0       0       0
+   921 ;;      Temps:          0       0       0       0       0       0       0
+   922 ;;      Totals:        10       0       0       0       0       0       0
+   923 ;;Total ram usage:       10 bytes
+   924 ;; Hardware stack levels used: 1
+   925 ;; Hardware stack levels required when called: 1
+   926 ;; This function calls:
+   927 ;;		_UART_WriteChar
+   928 ;;		___awdiv
+   929 ;;		___awmod
+   930 ;; This function is called by:
+   931 ;;		_main
+   932 ;; This function uses a non-reentrant model
+   933 ;;
+   934                           
+   935                           	psect	text3
+   936   000896                     __ptext3:
+   937                           	callstack 0
+   938   000896                     _UART_WriteInt:
+   939                           	callstack 29
+   940   000896                     
+   941                           ;accelotest.c: 56:         buf[i++] = (char)((val % 10) + '0');;accelotest.c: 57:       
+      +                            val /= 10;
+   942   000896  6A12               	clrf	UART_WriteInt@i^0,c
+   943   000898                     
+   944                           ;accelotest.c: 59:     while (i > 0) {
+   945   000898  BE0A               	btfsc	(UART_WriteInt@val+1)^0,7,c
+   946   00089A  EF53  F004         	goto	u420
+   947   00089E  EF51  F004         	goto	u421
+   948   0008A2                     u421:
+   949   0008A2  EF5A  F004         	goto	l1224
+   950   0008A6                     u420:
+   951   0008A6                     
+   952                           ;accelotest.c: 60:         UART_WriteChar(buf[--i]);
+   953   0008A6  0E2D               	movlw	45
+   954   0008A8  EC60  F005         	call	_UART_WriteChar
+   955   0008AC                     
+   956                           ;accelotest.c: 61:     }
+   957   0008AC  6C09               	negf	UART_WriteInt@val^0,c
+   958   0008AE  1E0A               	comf	(UART_WriteInt@val+1)^0,f,c
+   959   0008B0  B0D8               	btfsc	status,0,c
+   960   0008B2  2A0A               	incf	(UART_WriteInt@val+1)^0,f,c
+   961   0008B4                     l1224:
+   962                           
+   963                           ;accelotest.c: 63: 
+   964   0008B4  5009               	movf	UART_WriteInt@val^0,w,c
+   965   0008B6  100A               	iorwf	(UART_WriteInt@val+1)^0,w,c
+   966   0008B8  A4D8               	btfss	status,2,c
+   967   0008BA  EF61  F004         	goto	u431
+   968   0008BE  EF63  F004         	goto	u430
+   969   0008C2                     u431:
+   970   0008C2  EF86  F004         	goto	l1236
+   971   0008C6                     u430:
+   972   0008C6                     
+   973                           ;accelotest.c: 64: 
+   974   0008C6  0E30               	movlw	48
+   975   0008C8  EC60  F005         	call	_UART_WriteChar
+   976   0008CC  EFA5  F004         	goto	l69
+   977   0008D0                     l1230:
+   978                           
+   979                           ;accelotest.c: 68:     TRISAbits.TRISA0 = 1;
+   980   0008D0  5012               	movf	UART_WriteInt@i^0,w,c
+   981   0008D2  0F0B               	addlw	low UART_WriteInt@buf
+   982   0008D4  6ED9               	movwf	fsr2l,c
+   983   0008D6  6ADA               	clrf	fsr2h,c
+   984   0008D8  C009  F001         	movff	UART_WriteInt@val,___awmod@dividend
+   985   0008DC  C00A  F002         	movff	UART_WriteInt@val+1,___awmod@dividend+1
+   986   0008E0  6A04               	clrf	(___awmod@divisor+1)^0,c
+   987   0008E2  0E0A               	movlw	10
+   988   0008E4  6E03               	movwf	___awmod@divisor^0,c
+   989   0008E6  ECA6  F004         	call	___awmod	;wreg free
+   990   0008EA  5001               	movf	?___awmod^0,w,c
+   991   0008EC  0F30               	addlw	48
+   992   0008EE  6EDF               	movwf	indf2,c
+   993   0008F0  2A12               	incf	UART_WriteInt@i^0,f,c
+   994   0008F2                     
+   995                           ;accelotest.c: 69:     TRISAbits.TRISA1 = 1;
+   996   0008F2  C009  F001         	movff	UART_WriteInt@val,___awdiv@dividend
+   997   0008F6  C00A  F002         	movff	UART_WriteInt@val+1,___awdiv@dividend+1
+   998   0008FA  6A04               	clrf	(___awdiv@divisor+1)^0,c
+   999   0008FC  0E0A               	movlw	10
+  1000   0008FE  6E03               	movwf	___awdiv@divisor^0,c
+  1001   000900  ECEB  F003         	call	___awdiv	;wreg free
+  1002   000904  C001  F009         	movff	?___awdiv,UART_WriteInt@val
+  1003   000908  C002  F00A         	movff	?___awdiv+1,UART_WriteInt@val+1
+  1004   00090C                     l1236:
+  1005                           
+  1006                           ;accelotest.c: 67: void GY61_Init(void) {
+  1007   00090C  BE0A               	btfsc	(UART_WriteInt@val+1)^0,7,c
+  1008   00090E  EF93  F004         	goto	u440
+  1009   000912  500A               	movf	(UART_WriteInt@val+1)^0,w,c
+  1010   000914  E106               	bnz	u441
+  1011   000916  0409               	decf	UART_WriteInt@val^0,w,c
+  1012   000918  B0D8               	btfsc	status,0,c
+  1013   00091A  EF91  F004         	goto	u441
+  1014   00091E  EF93  F004         	goto	u440
+  1015   000922                     u441:
+  1016   000922  EF68  F004         	goto	l1230
+  1017   000926                     u440:
+  1018   000926  EF9D  F004         	goto	l1240
+  1019   00092A                     l1238:
+  1020                           
+  1021                           ;accelotest.c: 72:     ADCON2 = 0xA9;
+  1022   00092A  0612               	decf	UART_WriteInt@i^0,f,c
+  1023   00092C  5012               	movf	UART_WriteInt@i^0,w,c
+  1024   00092E  0F0B               	addlw	low UART_WriteInt@buf
+  1025   000930  6ED9               	movwf	fsr2l,c
+  1026   000932  6ADA               	clrf	fsr2h,c
+  1027   000934  50DF               	movf	indf2,w,c
+  1028   000936  EC60  F005         	call	_UART_WriteChar
+  1029   00093A                     l1240:
+  1030                           
+  1031                           ;accelotest.c: 71:     ADCON1 = 0x0C;
+  1032   00093A  5012               	movf	UART_WriteInt@i^0,w,c
+  1033   00093C  A4D8               	btfss	status,2,c
+  1034   00093E  EFA3  F004         	goto	u451
+  1035   000942  EFA5  F004         	goto	u450
+  1036   000946                     u451:
+  1037   000946  EF95  F004         	goto	l1238
+  1038   00094A                     u450:
+  1039   00094A                     l69:
+  1040   00094A  0012               	return		;funcret
+  1041   00094C                     __end_of_UART_WriteInt:
+  1042                           	callstack 0
+  1043                           
+  1044 ;; *************** function ___awmod *****************
+  1045 ;; Defined at:
+  1046 ;;		line 7 in file "D:\Microchip\xc8\v4.00\pic\sources\c99\common\awmod.c"
+  1047 ;; Parameters:    Size  Location     Type
+  1048 ;;  dividend        2    0[COMRAM] int 
+  1049 ;;  divisor         2    2[COMRAM] int 
+  1050 ;; Auto vars:     Size  Location     Type
+  1051 ;;  sign            1    5[COMRAM] unsigned char 
+  1052 ;;  counter         1    4[COMRAM] unsigned char 
+  1053 ;; Return value:  Size  Location     Type
+  1054 ;;                  2    0[COMRAM] int 
+  1055 ;; Registers used:
+  1056 ;;		wreg, status,2, status,0
+  1057 ;; Tracked objects:
+  1058 ;;		On entry : 0/0
+  1059 ;;		On exit  : 0/0
+  1060 ;;		Unchanged: 0/0
+  1061 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+  1062 ;;      Params:         4       0       0       0       0       0       0
+  1063 ;;      Locals:         2       0       0       0       0       0       0
+  1064 ;;      Temps:          0       0       0       0       0       0       0
+  1065 ;;      Totals:         6       0       0       0       0       0       0
+  1066 ;;Total ram usage:        6 bytes
+  1067 ;; Hardware stack levels used: 1
+  1068 ;; This function calls:
+  1069 ;;		Nothing
+  1070 ;; This function is called by:
+  1071 ;;		_UART_WriteInt
+  1072 ;; This function uses a non-reentrant model
+  1073 ;;
+  1074                           
+  1075                           	psect	text4
+  1076   00094C                     __ptext4:
+  1077                           	callstack 0
+  1078   00094C                     ___awmod:
+  1079                           	callstack 29
+  1080   00094C  6A06               	clrf	___awmod@sign^0,c
+  1081   00094E  BE02               	btfsc	(___awmod@dividend+1)^0,7,c
+  1082   000950  EFAE  F004         	goto	u330
+  1083   000954  EFAC  F004         	goto	u331
+  1084   000958                     u331:
+  1085   000958  EFB4  F004         	goto	l1170
+  1086   00095C                     u330:
+  1087   00095C  6C01               	negf	___awmod@dividend^0,c
+  1088   00095E  1E02               	comf	(___awmod@dividend+1)^0,f,c
+  1089   000960  B0D8               	btfsc	status,0,c
+  1090   000962  2A02               	incf	(___awmod@dividend+1)^0,f,c
+  1091   000964  0E01               	movlw	1
+  1092   000966  6E06               	movwf	___awmod@sign^0,c
+  1093   000968                     l1170:
+  1094   000968  BE04               	btfsc	(___awmod@divisor+1)^0,7,c
+  1095   00096A  EFBB  F004         	goto	u340
+  1096   00096E  EFB9  F004         	goto	u341
+  1097   000972                     u341:
+  1098   000972  EFBF  F004         	goto	l1174
+  1099   000976                     u340:
+  1100   000976  6C03               	negf	___awmod@divisor^0,c
+  1101   000978  1E04               	comf	(___awmod@divisor+1)^0,f,c
+  1102   00097A  B0D8               	btfsc	status,0,c
+  1103   00097C  2A04               	incf	(___awmod@divisor+1)^0,f,c
+  1104   00097E                     l1174:
+  1105   00097E  5003               	movf	___awmod@divisor^0,w,c
+  1106   000980  1004               	iorwf	(___awmod@divisor+1)^0,w,c
+  1107   000982  B4D8               	btfsc	status,2,c
+  1108   000984  EFC6  F004         	goto	u351
+  1109   000988  EFC8  F004         	goto	u350
+  1110   00098C                     u351:
+  1111   00098C  EFEC  F004         	goto	l1190
+  1112   000990                     u350:
+  1113   000990  0E01               	movlw	1
+  1114   000992  6E05               	movwf	___awmod@counter^0,c
+  1115   000994  EFD0  F004         	goto	l1180
+  1116   000998                     l1178:
+  1117   000998  90D8               	bcf	status,0,c
+  1118   00099A  3603               	rlcf	___awmod@divisor^0,f,c
+  1119   00099C  3604               	rlcf	(___awmod@divisor+1)^0,f,c
+  1120   00099E  2A05               	incf	___awmod@counter^0,f,c
+  1121   0009A0                     l1180:
+  1122   0009A0  AE04               	btfss	(___awmod@divisor+1)^0,7,c
+  1123   0009A2  EFD5  F004         	goto	u361
+  1124   0009A6  EFD7  F004         	goto	u360
+  1125   0009AA                     u361:
+  1126   0009AA  EFCC  F004         	goto	l1178
+  1127   0009AE                     u360:
+  1128   0009AE                     l1182:
+  1129   0009AE  5003               	movf	___awmod@divisor^0,w,c
+  1130   0009B0  5C01               	subwf	___awmod@dividend^0,w,c
+  1131   0009B2  5004               	movf	(___awmod@divisor+1)^0,w,c
+  1132   0009B4  5802               	subwfb	(___awmod@dividend+1)^0,w,c
+  1133   0009B6  A0D8               	btfss	status,0,c
+  1134   0009B8  EFE0  F004         	goto	u371
+  1135   0009BC  EFE2  F004         	goto	u370
+  1136   0009C0                     u371:
+  1137   0009C0  EFE6  F004         	goto	l1186
+  1138   0009C4                     u370:
+  1139   0009C4  5003               	movf	___awmod@divisor^0,w,c
+  1140   0009C6  5E01               	subwf	___awmod@dividend^0,f,c
+  1141   0009C8  5004               	movf	(___awmod@divisor+1)^0,w,c
+  1142   0009CA  5A02               	subwfb	(___awmod@dividend+1)^0,f,c
+  1143   0009CC                     l1186:
+  1144   0009CC  90D8               	bcf	status,0,c
+  1145   0009CE  3204               	rrcf	(___awmod@divisor+1)^0,f,c
+  1146   0009D0  3203               	rrcf	___awmod@divisor^0,f,c
+  1147   0009D2  2E05               	decfsz	___awmod@counter^0,f,c
+  1148   0009D4  EFD7  F004         	goto	l1182
+  1149   0009D8                     l1190:
+  1150   0009D8  5006               	movf	___awmod@sign^0,w,c
+  1151   0009DA  B4D8               	btfsc	status,2,c
+  1152   0009DC  EFF2  F004         	goto	u381
+  1153   0009E0  EFF4  F004         	goto	u380
+  1154   0009E4                     u381:
+  1155   0009E4  EFF8  F004         	goto	l1194
+  1156   0009E8                     u380:
+  1157   0009E8  6C01               	negf	___awmod@dividend^0,c
+  1158   0009EA  1E02               	comf	(___awmod@dividend+1)^0,f,c
+  1159   0009EC  B0D8               	btfsc	status,0,c
+  1160   0009EE  2A02               	incf	(___awmod@dividend+1)^0,f,c
+  1161   0009F0                     l1194:
+  1162   0009F0  C001  F001         	movff	___awmod@dividend,?___awmod
+  1163   0009F4  C002  F002         	movff	___awmod@dividend+1,?___awmod+1
+  1164   0009F8  0012               	return		;funcret
+  1165   0009FA                     __end_of___awmod:
+  1166                           	callstack 0
+  1167                           
+  1168 ;; *************** function ___awdiv *****************
+  1169 ;; Defined at:
+  1170 ;;		line 7 in file "D:\Microchip\xc8\v4.00\pic\sources\c99\common\awdiv.c"
+  1171 ;; Parameters:    Size  Location     Type
+  1172 ;;  dividend        2    0[COMRAM] int 
+  1173 ;;  divisor         2    2[COMRAM] int 
+  1174 ;; Auto vars:     Size  Location     Type
+  1175 ;;  quotient        2    6[COMRAM] int 
+  1176 ;;  sign            1    5[COMRAM] unsigned char 
+  1177 ;;  counter         1    4[COMRAM] unsigned char 
+  1178 ;; Return value:  Size  Location     Type
+  1179 ;;                  2    0[COMRAM] int 
+  1180 ;; Registers used:
+  1181 ;;		wreg, status,2, status,0
+  1182 ;; Tracked objects:
+  1183 ;;		On entry : 0/0
+  1184 ;;		On exit  : 0/0
+  1185 ;;		Unchanged: 0/0
+  1186 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+  1187 ;;      Params:         4       0       0       0       0       0       0
+  1188 ;;      Locals:         4       0       0       0       0       0       0
+  1189 ;;      Temps:          0       0       0       0       0       0       0
+  1190 ;;      Totals:         8       0       0       0       0       0       0
+  1191 ;;Total ram usage:        8 bytes
+  1192 ;; Hardware stack levels used: 1
+  1193 ;; This function calls:
+  1194 ;;		Nothing
+  1195 ;; This function is called by:
+  1196 ;;		_UART_WriteInt
+  1197 ;; This function uses a non-reentrant model
+  1198 ;;
+  1199                           
+  1200                           	psect	text5
+  1201   0007D6                     __ptext5:
+  1202                           	callstack 0
+  1203   0007D6                     ___awdiv:
+  1204                           	callstack 29
+  1205   0007D6  6A06               	clrf	___awdiv@sign^0,c
+  1206   0007D8  BE04               	btfsc	(___awdiv@divisor+1)^0,7,c
+  1207   0007DA  EFF3  F003         	goto	u270
+  1208   0007DE  EFF1  F003         	goto	u271
+  1209   0007E2                     u271:
+  1210   0007E2  EFF9  F003         	goto	l1126
+  1211   0007E6                     u270:
+  1212   0007E6  6C03               	negf	___awdiv@divisor^0,c
+  1213   0007E8  1E04               	comf	(___awdiv@divisor+1)^0,f,c
+  1214   0007EA  B0D8               	btfsc	status,0,c
+  1215   0007EC  2A04               	incf	(___awdiv@divisor+1)^0,f,c
+  1216   0007EE  0E01               	movlw	1
+  1217   0007F0  6E06               	movwf	___awdiv@sign^0,c
+  1218   0007F2                     l1126:
+  1219   0007F2  BE02               	btfsc	(___awdiv@dividend+1)^0,7,c
+  1220   0007F4  EF00  F004         	goto	u280
+  1221   0007F8  EFFE  F003         	goto	u281
+  1222   0007FC                     u281:
+  1223   0007FC  EF06  F004         	goto	l1132
+  1224   000800                     u280:
+  1225   000800  6C01               	negf	___awdiv@dividend^0,c
+  1226   000802  1E02               	comf	(___awdiv@dividend+1)^0,f,c
+  1227   000804  B0D8               	btfsc	status,0,c
+  1228   000806  2A02               	incf	(___awdiv@dividend+1)^0,f,c
+  1229   000808  0E01               	movlw	1
+  1230   00080A  1A06               	xorwf	___awdiv@sign^0,f,c
+  1231   00080C                     l1132:
+  1232   00080C  6A08               	clrf	(___awdiv@quotient+1)^0,c
+  1233   00080E  0E00               	movlw	0
+  1234   000810  6E07               	movwf	___awdiv@quotient^0,c
+  1235   000812  5003               	movf	___awdiv@divisor^0,w,c
+  1236   000814  1004               	iorwf	(___awdiv@divisor+1)^0,w,c
+  1237   000816  B4D8               	btfsc	status,2,c
+  1238   000818  EF10  F004         	goto	u291
+  1239   00081C  EF12  F004         	goto	u290
+  1240   000820                     u291:
+  1241   000820  EF3A  F004         	goto	l1154
+  1242   000824                     u290:
+  1243   000824  0E01               	movlw	1
+  1244   000826  6E05               	movwf	___awdiv@counter^0,c
+  1245   000828  EF1A  F004         	goto	l1140
+  1246   00082C                     l1138:
+  1247   00082C  90D8               	bcf	status,0,c
+  1248   00082E  3603               	rlcf	___awdiv@divisor^0,f,c
+  1249   000830  3604               	rlcf	(___awdiv@divisor+1)^0,f,c
+  1250   000832  2A05               	incf	___awdiv@counter^0,f,c
+  1251   000834                     l1140:
+  1252   000834  AE04               	btfss	(___awdiv@divisor+1)^0,7,c
+  1253   000836  EF1F  F004         	goto	u301
+  1254   00083A  EF21  F004         	goto	u300
+  1255   00083E                     u301:
+  1256   00083E  EF16  F004         	goto	l1138
+  1257   000842                     u300:
+  1258   000842                     l1142:
+  1259   000842  90D8               	bcf	status,0,c
+  1260   000844  3607               	rlcf	___awdiv@quotient^0,f,c
+  1261   000846  3608               	rlcf	(___awdiv@quotient+1)^0,f,c
+  1262   000848  5003               	movf	___awdiv@divisor^0,w,c
+  1263   00084A  5C01               	subwf	___awdiv@dividend^0,w,c
+  1264   00084C  5004               	movf	(___awdiv@divisor+1)^0,w,c
+  1265   00084E  5802               	subwfb	(___awdiv@dividend+1)^0,w,c
+  1266   000850  A0D8               	btfss	status,0,c
+  1267   000852  EF2D  F004         	goto	u311
+  1268   000856  EF2F  F004         	goto	u310
+  1269   00085A                     u311:
+  1270   00085A  EF34  F004         	goto	l1150
+  1271   00085E                     u310:
+  1272   00085E  5003               	movf	___awdiv@divisor^0,w,c
+  1273   000860  5E01               	subwf	___awdiv@dividend^0,f,c
+  1274   000862  5004               	movf	(___awdiv@divisor+1)^0,w,c
+  1275   000864  5A02               	subwfb	(___awdiv@dividend+1)^0,f,c
+  1276   000866  8007               	bsf	___awdiv@quotient^0,0,c
+  1277   000868                     l1150:
+  1278   000868  90D8               	bcf	status,0,c
+  1279   00086A  3204               	rrcf	(___awdiv@divisor+1)^0,f,c
+  1280   00086C  3203               	rrcf	___awdiv@divisor^0,f,c
+  1281   00086E  2E05               	decfsz	___awdiv@counter^0,f,c
+  1282   000870  EF21  F004         	goto	l1142
+  1283   000874                     l1154:
+  1284   000874  5006               	movf	___awdiv@sign^0,w,c
+  1285   000876  B4D8               	btfsc	status,2,c
+  1286   000878  EF40  F004         	goto	u321
+  1287   00087C  EF42  F004         	goto	u320
+  1288   000880                     u321:
+  1289   000880  EF46  F004         	goto	l1158
+  1290   000884                     u320:
+  1291   000884  6C07               	negf	___awdiv@quotient^0,c
+  1292   000886  1E08               	comf	(___awdiv@quotient+1)^0,f,c
+  1293   000888  B0D8               	btfsc	status,0,c
+  1294   00088A  2A08               	incf	(___awdiv@quotient+1)^0,f,c
+  1295   00088C                     l1158:
+  1296   00088C  C007  F001         	movff	___awdiv@quotient,?___awdiv
+  1297   000890  C008  F002         	movff	___awdiv@quotient+1,?___awdiv+1
+  1298   000894  0012               	return		;funcret
+  1299   000896                     __end_of___awdiv:
+  1300                           	callstack 0
+  1301                           
+  1302 ;; *************** function _UART_WriteChar *****************
+  1303 ;; Defined at:
+  1304 ;;		line 44 in file "accelotest.c"
+  1305 ;; Parameters:    Size  Location     Type
+  1306 ;;  c               1    wreg     unsigned char 
+  1307 ;; Auto vars:     Size  Location     Type
+  1308 ;;  c               1    0[COMRAM] unsigned char 
+  1309 ;; Return value:  Size  Location     Type
+  1310 ;;                  1    wreg      void 
+  1311 ;; Registers used:
+  1312 ;;		wreg
+  1313 ;; Tracked objects:
+  1314 ;;		On entry : 0/0
+  1315 ;;		On exit  : 0/0
+  1316 ;;		Unchanged: 0/0
+  1317 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+  1318 ;;      Params:         0       0       0       0       0       0       0
+  1319 ;;      Locals:         1       0       0       0       0       0       0
+  1320 ;;      Temps:          0       0       0       0       0       0       0
+  1321 ;;      Totals:         1       0       0       0       0       0       0
+  1322 ;;Total ram usage:        1 bytes
+  1323 ;; Hardware stack levels used: 1
+  1324 ;; This function calls:
+  1325 ;;		Nothing
+  1326 ;; This function is called by:
+  1327 ;;		_UART_WriteString
+  1328 ;;		_UART_WriteInt
+  1329 ;; This function uses a non-reentrant model
+  1330 ;;
+  1331                           
+  1332                           	psect	text6
+  1333   000AC0                     __ptext6:
+  1334                           	callstack 0
+  1335   000AC0                     _UART_WriteChar:
+  1336                           	callstack 29
+  1337                           
+  1338                           ;incstack = 0
+  1339                           ;UART_WriteChar@c stored from wreg
+  1340   000AC0  6E01               	movwf	UART_WriteChar@c^0,c
+  1341   000AC2                     l55:
+  1342   000AC2  A2AC               	btfss	172,1,c	;volatile
+  1343   000AC4  EF66  F005         	goto	u11
+  1344   000AC8  EF68  F005         	goto	u10
+  1345   000ACC                     u11:
+  1346   000ACC  EF61  F005         	goto	l55
+  1347   000AD0                     u10:
+  1348   000AD0                     
+  1349                           ;accelotest.c: 46: 
+  1350   000AD0  C001  FFAD         	movff	UART_WriteChar@c,4013	;volatile
+  1351   000AD4  0012               	return		;funcret
+  1352   000AD6                     __end_of_UART_WriteChar:
+  1353                           	callstack 0
+  1354                           
+  1355 ;; *************** function _UART_Init *****************
+  1356 ;; Defined at:
+  1357 ;;		line 34 in file "accelotest.c"
+  1358 ;; Parameters:    Size  Location     Type
+  1359 ;;		None
+  1360 ;; Auto vars:     Size  Location     Type
+  1361 ;;		None
+  1362 ;; Return value:  Size  Location     Type
+  1363 ;;                  1    wreg      void 
+  1364 ;; Registers used:
+  1365 ;;		wreg, status,2
+  1366 ;; Tracked objects:
+  1367 ;;		On entry : 0/0
+  1368 ;;		On exit  : 0/0
+  1369 ;;		Unchanged: 0/0
+  1370 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+  1371 ;;      Params:         0       0       0       0       0       0       0
+  1372 ;;      Locals:         0       0       0       0       0       0       0
+  1373 ;;      Temps:          0       0       0       0       0       0       0
+  1374 ;;      Totals:         0       0       0       0       0       0       0
+  1375 ;;Total ram usage:        0 bytes
+  1376 ;; Hardware stack levels used: 1
+  1377 ;; This function calls:
+  1378 ;;		Nothing
+  1379 ;; This function is called by:
+  1380 ;;		_main
+  1381 ;; This function uses a non-reentrant model
+  1382 ;;
+  1383                           
+  1384                           	psect	text7
+  1385   000AD6                     __ptext7:
+  1386                           	callstack 0
+  1387   000AD6                     _UART_Init:
+  1388                           	callstack 30
+  1389   000AD6                     
+  1390                           ;accelotest.c: 35: }
+  1391   000AD6  9C94               	bcf	148,6,c	;volatile
+  1392                           
+  1393                           ;accelotest.c: 36: 
+  1394   000AD8  8E94               	bsf	148,7,c	;volatile
+  1395   000ADA                     
+  1396                           ;accelotest.c: 37: void UART_WriteString(const char *str) {
+  1397   000ADA  0E33               	movlw	51
+  1398   000ADC  6EAF               	movwf	175,c	;volatile
+  1399   000ADE                     
+  1400                           ;accelotest.c: 38:     while (*str) {
+  1401   000ADE  84AC               	bsf	172,2,c	;volatile
+  1402   000AE0                     
+  1403                           ;accelotest.c: 39:         UART_WriteChar(*str++);
+  1404   000AE0  98AC               	bcf	172,4,c	;volatile
+  1405   000AE2                     
+  1406                           ;accelotest.c: 40:     }
+  1407   000AE2  8EAB               	bsf	171,7,c	;volatile
+  1408   000AE4                     
+  1409                           ;accelotest.c: 41: }
+  1410   000AE4  8AAC               	bsf	172,5,c	;volatile
+  1411   000AE6  0012               	return		;funcret
+  1412   000AE8                     __end_of_UART_Init:
+  1413                           	callstack 0
+  1414                           
+  1415 ;; *************** function _GY61_ReadChannel *****************
+  1416 ;; Defined at:
+  1417 ;;		line 88 in file "accelotest.c"
+  1418 ;; Parameters:    Size  Location     Type
+  1419 ;;  channel         1    wreg     unsigned char 
+  1420 ;; Auto vars:     Size  Location     Type
+  1421 ;;  channel         1    4[COMRAM] unsigned char 
+  1422 ;;  i               1    5[COMRAM] volatile unsigned char 
+  1423 ;; Return value:  Size  Location     Type
+  1424 ;;                  2    0[COMRAM] unsigned int 
+  1425 ;; Registers used:
+  1426 ;;		wreg, status,2, status,0
+  1427 ;; Tracked objects:
+  1428 ;;		On entry : 0/0
+  1429 ;;		On exit  : 0/0
+  1430 ;;		Unchanged: 0/0
+  1431 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+  1432 ;;      Params:         2       0       0       0       0       0       0
+  1433 ;;      Locals:         2       0       0       0       0       0       0
+  1434 ;;      Temps:          2       0       0       0       0       0       0
+  1435 ;;      Totals:         6       0       0       0       0       0       0
+  1436 ;;Total ram usage:        6 bytes
+  1437 ;; Hardware stack levels used: 1
+  1438 ;; This function calls:
+  1439 ;;		Nothing
+  1440 ;; This function is called by:
+  1441 ;;		_main
+  1442 ;; This function uses a non-reentrant model
+  1443 ;;
+  1444                           
+  1445                           	psect	text8
+  1446   0009FA                     __ptext8:
+  1447                           	callstack 0
+  1448   0009FA                     _GY61_ReadChannel:
+  1449                           	callstack 30
+  1450                           
+  1451                           ;incstack = 0
+  1452                           ;GY61_ReadChannel@channel stored from wreg
+  1453   0009FA  6E05               	movwf	GY61_ReadChannel@channel^0,c
+  1454   0009FC                     
+  1455                           ;accelotest.c: 89:     OSCCON = 0x72;;accelotest.c: 90: 
+  1456   0009FC  C005  F003         	movff	GY61_ReadChannel@channel,??_GY61_ReadChannel
+  1457   000A00  4603               	rlncf	??_GY61_ReadChannel^0,f,c
+  1458   000A02  4603               	rlncf	??_GY61_ReadChannel^0,f,c
+  1459   000A04  50C2               	movf	194,w,c	;volatile
+  1460   000A06  1803               	xorwf	??_GY61_ReadChannel^0,w,c
+  1461   000A08  0BC3               	andlw	-61
+  1462   000A0A  1803               	xorwf	??_GY61_ReadChannel^0,w,c
+  1463   000A0C  6EC2               	movwf	194,c	;volatile
+  1464   000A0E                     
+  1465                           ;accelotest.c: 91:     UART_Init();
+  1466   000A0E  6A06               	clrf	GY61_ReadChannel@i^0,c	;volatile
+  1467   000A10  0E0E               	movlw	14
+  1468   000A12  6406               	cpfsgt	GY61_ReadChannel@i^0,c	;volatile
+  1469   000A14  EF0E  F005         	goto	u461
+  1470   000A18  EF10  F005         	goto	u460
+  1471   000A1C                     u461:
+  1472   000A1C  EF12  F005         	goto	l1248
+  1473   000A20                     u460:
+  1474   000A20  EF1B  F005         	goto	l82
+  1475   000A24                     l1248:
+  1476   000A24  2A06               	incf	GY61_ReadChannel@i^0,f,c	;volatile
+  1477   000A26  0E0E               	movlw	14
+  1478   000A28  6406               	cpfsgt	GY61_ReadChannel@i^0,c	;volatile
+  1479   000A2A  EF19  F005         	goto	u471
+  1480   000A2E  EF1B  F005         	goto	u470
+  1481   000A32                     u471:
+  1482   000A32  EF12  F005         	goto	l1248
+  1483   000A36                     u470:
+  1484   000A36                     l82:
+  1485                           
+  1486                           ;accelotest.c: 92:     GY61_Init();
+  1487   000A36  82C2               	bsf	194,1,c	;volatile
+  1488   000A38                     l83:
+  1489   000A38  B2C2               	btfsc	194,1,c	;volatile
+  1490   000A3A  EF21  F005         	goto	u481
+  1491   000A3E  EF23  F005         	goto	u480
+  1492   000A42                     u481:
+  1493   000A42  EF1C  F005         	goto	l83
+  1494   000A46                     u480:
+  1495   000A46                     
+  1496                           ;accelotest.c: 94: 
+  1497   000A46  50C4               	movf	196,w,c	;volatile
+  1498   000A48  6E03               	movwf	??_GY61_ReadChannel^0,c
+  1499   000A4A  50C3               	movf	195,w,c	;volatile
+  1500   000A4C  6E01               	movwf	?_GY61_ReadChannel^0,c
+  1501   000A4E  C003  F002         	movff	??_GY61_ReadChannel,?_GY61_ReadChannel+1
+  1502   000A52  0012               	return		;funcret
+  1503   000A54                     __end_of_GY61_ReadChannel:
+  1504                           	callstack 0
+  1505                           
+  1506 ;; *************** function _GY61_Init *****************
+  1507 ;; Defined at:
+  1508 ;;		line 79 in file "accelotest.c"
+  1509 ;; Parameters:    Size  Location     Type
+  1510 ;;		None
+  1511 ;; Auto vars:     Size  Location     Type
+  1512 ;;		None
+  1513 ;; Return value:  Size  Location     Type
+  1514 ;;                  1    wreg      void 
+  1515 ;; Registers used:
+  1516 ;;		wreg, status,2
+  1517 ;; Tracked objects:
+  1518 ;;		On entry : 0/0
+  1519 ;;		On exit  : 0/0
+  1520 ;;		Unchanged: 0/0
+  1521 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5
+  1522 ;;      Params:         0       0       0       0       0       0       0
+  1523 ;;      Locals:         0       0       0       0       0       0       0
+  1524 ;;      Temps:          0       0       0       0       0       0       0
+  1525 ;;      Totals:         0       0       0       0       0       0       0
+  1526 ;;Total ram usage:        0 bytes
+  1527 ;; Hardware stack levels used: 1
+  1528 ;; This function calls:
+  1529 ;;		Nothing
+  1530 ;; This function is called by:
+  1531 ;;		_main
+  1532 ;; This function uses a non-reentrant model
+  1533 ;;
+  1534                           
+  1535                           	psect	text9
+  1536   000AE8                     __ptext9:
+  1537                           	callstack 0
+  1538   000AE8                     _GY61_Init:
+  1539                           	callstack 30
+  1540   000AE8                     
+  1541                           ;accelotest.c: 80:     ADCON0bits.GO = 1;
+  1542   000AE8  8092               	bsf	146,0,c	;volatile
+  1543                           
+  1544                           ;accelotest.c: 81:     while (ADCON0bits.GO);
+  1545   000AEA  8292               	bsf	146,1,c	;volatile
+  1546                           
+  1547                           ;accelotest.c: 82:     return (((unsigned int)ADRESH << 8) + ADRESL);
+  1548   000AEC  8492               	bsf	146,2,c	;volatile
+  1549   000AEE                     
+  1550                           ;accelotest.c: 83: }
+  1551   000AEE  0E0C               	movlw	12
+  1552   000AF0  6EC1               	movwf	193,c	;volatile
+  1553                           
+  1554                           ;accelotest.c: 84: 
+  1555   000AF2  0EA9               	movlw	169
+  1556   000AF4  6EC0               	movwf	192,c	;volatile
+  1557   000AF6                     
+  1558                           ;accelotest.c: 85: 
+  1559   000AF6  80C2               	bsf	194,0,c	;volatile
+  1560   000AF8  0012               	return		;funcret
+  1561   000AFA                     __end_of_GY61_Init:
+  1562                           	callstack 0
+  1563                           
+  1564                           	psect	rparam
+  1565   000001                     ___rparam_used  equ	1
+  1566   000000                     ___param_bank   equ	0
+  1567   000000                     __Lparam        equ	__Lrparam
+  1568   000000                     __Hparam        equ	__Hrparam
+  1569                           
+  1570                           	psect	idloc
+  1571                           
+  1572                           ;Config register IDLOC0 @ 0x200000
+  1573                           ;	unspecified, using default values
+  1574   200000                     	org	2097152
+  1575   200000  FF                 	db	255
+  1576                           
+  1577                           ;Config register IDLOC1 @ 0x200001
+  1578                           ;	unspecified, using default values
+  1579   200001                     	org	2097153
+  1580   200001  FF                 	db	255
+  1581                           
+  1582                           ;Config register IDLOC2 @ 0x200002
+  1583                           ;	unspecified, using default values
+  1584   200002                     	org	2097154
+  1585   200002  FF                 	db	255
+  1586                           
+  1587                           ;Config register IDLOC3 @ 0x200003
+  1588                           ;	unspecified, using default values
+  1589   200003                     	org	2097155
+  1590   200003  FF                 	db	255
+  1591                           
+  1592                           ;Config register IDLOC4 @ 0x200004
+  1593                           ;	unspecified, using default values
+  1594   200004                     	org	2097156
+  1595   200004  FF                 	db	255
+  1596                           
+  1597                           ;Config register IDLOC5 @ 0x200005
+  1598                           ;	unspecified, using default values
+  1599   200005                     	org	2097157
+  1600   200005  FF                 	db	255
+  1601                           
+  1602                           ;Config register IDLOC6 @ 0x200006
+  1603                           ;	unspecified, using default values
+  1604   200006                     	org	2097158
+  1605   200006  FF                 	db	255
+  1606                           
+  1607                           ;Config register IDLOC7 @ 0x200007
+  1608                           ;	unspecified, using default values
+  1609   200007                     	org	2097159
+  1610   200007  FF                 	db	255
+  1611                           
+  1612                           	psect	config
+  1613                           
+  1614                           ; Padding undefined space
+  1615   300000                     	org	3145728
+  1616   300000  FF                 	db	255
+  1617                           
+  1618                           ;Config register CONFIG1H @ 0x300001
+  1619                           ;	Oscillator Selection bits
+  1620                           ;	OSC = INTIO67, Internal oscillator block, port function on RA6 and RA7
+  1621                           ;	Fail-Safe Clock Monitor Enable bit
+  1622                           ;	FCMEN = 0x0, unprogrammed default
+  1623                           ;	Internal/External Oscillator Switchover bit
+  1624                           ;	IESO = 0x0, unprogrammed default
+  1625   300001                     	org	3145729
+  1626   300001  08                 	db	8
+  1627                           
+  1628                           ;Config register CONFIG2L @ 0x300002
+  1629                           ;	unspecified, using default values
+  1630                           ;	Power-up Timer Enable bit
+  1631                           ;	PWRT = 0x1, unprogrammed default
+  1632                           ;	Brown-out Reset Enable bits
+  1633                           ;	BOREN = 0x3, unprogrammed default
+  1634                           ;	Brown Out Reset Voltage bits
+  1635                           ;	BORV = 0x3, unprogrammed default
+  1636   300002                     	org	3145730
+  1637   300002  1F                 	db	31
+  1638                           
+  1639                           ;Config register CONFIG2H @ 0x300003
+  1640                           ;	Watchdog Timer Enable bit
+  1641                           ;	WDT = OFF, WDT disabled (control is placed on the SWDTEN bit)
+  1642                           ;	Watchdog Timer Postscale Select bits
+  1643                           ;	WDTPS = 0xF, unprogrammed default
+  1644   300003                     	org	3145731
+  1645   300003  1E                 	db	30
+  1646                           
+  1647                           ; Padding undefined space
+  1648   300004                     	org	3145732
+  1649   300004  FF                 	db	255
+  1650                           
+  1651                           ;Config register CONFIG3H @ 0x300005
+  1652                           ;	CCP2 MUX bit
+  1653                           ;	CCP2MX = 0x1, unprogrammed default
+  1654                           ;	PORTB A/D Enable bit
+  1655                           ;	PBADEN = OFF, PORTB<4:0> pins are configured as digital I/O on Reset
+  1656                           ;	Low-Power Timer1 Oscillator Enable bit
+  1657                           ;	LPT1OSC = 0x0, unprogrammed default
+  1658                           ;	MCLR Pin Enable bit
+  1659                           ;	MCLRE = 0x1, unprogrammed default
+  1660   300005                     	org	3145733
+  1661   300005  81                 	db	129
+  1662                           
+  1663                           ;Config register CONFIG4L @ 0x300006
+  1664                           ;	Stack Full/Underflow Reset Enable bit
+  1665                           ;	STVREN = 0x1, unprogrammed default
+  1666                           ;	Single-Supply ICSP Enable bit
+  1667                           ;	LVP = OFF, Single-Supply ICSP disabled
+  1668                           ;	Extended Instruction Set Enable bit
+  1669                           ;	XINST = 0x0, unprogrammed default
+  1670                           ;	Background Debugger Enable bit
+  1671                           ;	DEBUG = 0x1, unprogrammed default
+  1672   300006                     	org	3145734
+  1673   300006  81                 	db	129
+  1674                           
+  1675                           ; Padding undefined space
+  1676   300007                     	org	3145735
+  1677   300007  FF                 	db	255
+  1678                           
+  1679                           ;Config register CONFIG5L @ 0x300008
+  1680                           ;	unspecified, using default values
+  1681                           ;	Code Protection bit
+  1682                           ;	CP0 = 0x1, unprogrammed default
+  1683                           ;	Code Protection bit
+  1684                           ;	CP1 = 0x1, unprogrammed default
+  1685                           ;	Code Protection bit
+  1686                           ;	CP2 = 0x1, unprogrammed default
+  1687                           ;	Code Protection bit
+  1688                           ;	CP3 = 0x1, unprogrammed default
+  1689   300008                     	org	3145736
+  1690   300008  0F                 	db	15
+  1691                           
+  1692                           ;Config register CONFIG5H @ 0x300009
+  1693                           ;	unspecified, using default values
+  1694                           ;	Boot Block Code Protection bit
+  1695                           ;	CPB = 0x1, unprogrammed default
+  1696                           ;	Data EEPROM Code Protection bit
+  1697                           ;	CPD = 0x1, unprogrammed default
+  1698   300009                     	org	3145737
+  1699   300009  C0                 	db	192
+  1700                           
+  1701                           ;Config register CONFIG6L @ 0x30000A
+  1702                           ;	unspecified, using default values
+  1703                           ;	Write Protection bit
+  1704                           ;	WRT0 = 0x1, unprogrammed default
+  1705                           ;	Write Protection bit
+  1706                           ;	WRT1 = 0x1, unprogrammed default
+  1707                           ;	Write Protection bit
+  1708                           ;	WRT2 = 0x1, unprogrammed default
+  1709                           ;	Write Protection bit
+  1710                           ;	WRT3 = 0x1, unprogrammed default
+  1711   30000A                     	org	3145738
+  1712   30000A  0F                 	db	15
+  1713                           
+  1714                           ;Config register CONFIG6H @ 0x30000B
+  1715                           ;	unspecified, using default values
+  1716                           ;	Configuration Register Write Protection bit
+  1717                           ;	WRTC = 0x1, unprogrammed default
+  1718                           ;	Boot Block Write Protection bit
+  1719                           ;	WRTB = 0x1, unprogrammed default
+  1720                           ;	Data EEPROM Write Protection bit
+  1721                           ;	WRTD = 0x1, unprogrammed default
+  1722   30000B                     	org	3145739
+  1723   30000B  E0                 	db	224
+  1724                           
+  1725                           ;Config register CONFIG7L @ 0x30000C
+  1726                           ;	unspecified, using default values
+  1727                           ;	Table Read Protection bit
+  1728                           ;	EBTR0 = 0x1, unprogrammed default
+  1729                           ;	Table Read Protection bit
+  1730                           ;	EBTR1 = 0x1, unprogrammed default
+  1731                           ;	Table Read Protection bit
+  1732                           ;	EBTR2 = 0x1, unprogrammed default
+  1733                           ;	Table Read Protection bit
+  1734                           ;	EBTR3 = 0x1, unprogrammed default
+  1735   30000C                     	org	3145740
+  1736   30000C  0F                 	db	15
+  1737                           
+  1738                           ;Config register CONFIG7H @ 0x30000D
+  1739                           ;	unspecified, using default values
+  1740                           ;	Boot Block Table Read Protection bit
+  1741                           ;	EBTRB = 0x1, unprogrammed default
+  1742   30000D                     	org	3145741
+  1743   30000D  40                 	db	64
+  1744                           tosu	equ	0xFFF
+  1745                           tosh	equ	0xFFE
+  1746                           tosl	equ	0xFFD
+  1747                           stkptr	equ	0xFFC
+  1748                           pclatu	equ	0xFFB
+  1749                           pclath	equ	0xFFA
+  1750                           pcl	equ	0xFF9
+  1751                           tblptru	equ	0xFF8
+  1752                           tblptrh	equ	0xFF7
+  1753                           tblptrl	equ	0xFF6
+  1754                           tablat	equ	0xFF5
+  1755                           prodh	equ	0xFF4
+  1756                           prodl	equ	0xFF3
+  1757                           indf0	equ	0xFEF
+  1758                           postinc0	equ	0xFEE
+  1759                           postdec0	equ	0xFED
+  1760                           preinc0	equ	0xFEC
+  1761                           plusw0	equ	0xFEB
+  1762                           fsr0h	equ	0xFEA
+  1763                           fsr0l	equ	0xFE9
+  1764                           wreg	equ	0xFE8
+  1765                           indf1	equ	0xFE7
+  1766                           postinc1	equ	0xFE6
+  1767                           postdec1	equ	0xFE5
+  1768                           preinc1	equ	0xFE4
+  1769                           plusw1	equ	0xFE3
+  1770                           fsr1h	equ	0xFE2
+  1771                           fsr1l	equ	0xFE1
+  1772                           bsr	equ	0xFE0
+  1773                           indf2	equ	0xFDF
+  1774                           postinc2	equ	0xFDE
+  1775                           postdec2	equ	0xFDD
+  1776                           preinc2	equ	0xFDC
+  1777                           plusw2	equ	0xFDB
+  1778                           fsr2h	equ	0xFDA
+  1779                           fsr2l	equ	0xFD9
+  1780                           status	equ	0xFD8
+
+Data Sizes:
+    Strings     83
+    Constant    0
+    Data        0
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMRAM          127     30      30
+    BANK0           128      0       0
+    BANK1           256      0       0
+    BANK2           256      0       0
+    BANK3           256      0       0
+    BANK4           256      0       0
+    BANK5           244      0       0
+
+Pointer List with Targets:
+
+    UART_WriteString@str	PTR const unsigned char  size(1) Largest target is 43
+		 -> STR_1(CODE[43]), STR_2(CODE[7]), STR_3(CODE[4]), STR_4(CODE[4]), 
+		 -> STR_5(CODE[15]), STR_6(CODE[5]), STR_7(CODE[5]), STR_8(CODE[3]), 
+
+
+Critical Paths under _main in COMRAM
+
+    _main->_UART_WriteInt
+    _UART_WriteString->_UART_WriteChar
+    _UART_WriteInt->___awdiv
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK4
+
+    None.
+
+Critical Paths under _main in BANK5
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                12    12      0    1307
+                                             18 COMRAM    12    12      0
+                          _GY61_Init
+                   _GY61_ReadChannel
+                          _UART_Init
+                      _UART_WriteInt
+                   _UART_WriteString
+                        _delay_ms_T0
+ ---------------------------------------------------------------------------------
+ (1) _delay_ms_T0                                          2     0      2      24
+                                              0 COMRAM     2     0      2
+ ---------------------------------------------------------------------------------
+ (1) _UART_WriteString                                     1     0      1      68
+                                              1 COMRAM     1     0      1
+                     _UART_WriteChar
+ ---------------------------------------------------------------------------------
+ (1) _UART_WriteInt                                       10     8      2     870
+                                              8 COMRAM    10     8      2
+                     _UART_WriteChar
+                            ___awdiv
+                            ___awmod
+ ---------------------------------------------------------------------------------
+ (2) ___awmod                                              6     2      4     298
+                                              0 COMRAM     6     2      4
+ ---------------------------------------------------------------------------------
+ (2) ___awdiv                                              8     4      4     302
+                                              0 COMRAM     8     4      4
+ ---------------------------------------------------------------------------------
+ (2) _UART_WriteChar                                       1     1      0      15
+                                              0 COMRAM     1     1      0
+ ---------------------------------------------------------------------------------
+ (1) _UART_Init                                            0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _GY61_ReadChannel                                     6     4      2      75
+                                              0 COMRAM     6     4      2
+ ---------------------------------------------------------------------------------
+ (1) _GY61_Init                                            0     0      0       0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 2
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _GY61_Init
+   _GY61_ReadChannel
+   _UART_Init
+   _UART_WriteInt
+     _UART_WriteChar
+     ___awdiv
+     ___awmod
+   _UART_WriteString
+     _UART_WriteChar
+   _delay_ms_T0
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BITCOMRAM          127      0       0      0.0%
+BITBANK0           128      0       0      0.0%
+BITBANK1           256      0       0      0.0%
+BITBANK2           256      0       0      0.0%
+BITBANK3           256      0       0      0.0%
+BITBANK4           256      0       0      0.0%
+BITBANK5           244      0       0      0.0%
+BITBIGSFR_1h        38      0       0      0.0%
+BITBIGSFRh          15      0       0      0.0%
+BITBIGSFR_1ll       14      0       0      0.0%
+BITBIGSFRl          12      0       0      0.0%
+BITBIGSFR_5h        10      0       0      0.0%
+BITBIGSFR_2h         3      0       0      0.0%
+BITBIGSFR_3          3      0       0      0.0%
+BITBIGSFR_4          3      0       0      0.0%
+BITBIGSFR_5l         2      0       0      0.0%
+BITBIGSFR_1lh        1      0       0      0.0%
+COMRAM             127     30      30     23.6%
+BANK0              128      0       0      0.0%
+BANK1              256      0       0      0.0%
+BANK2              256      0       0      0.0%
+BANK3              256      0       0      0.0%
+BANK4              256      0       0      0.0%
+BANK5              244      0       0      0.0%
+BIGRAM            1523      0       0      0.0%
+STACK                0      0       0      0.0%
+DATA                 0      0      30      0.0%
+
+
+Microchip Technology PIC18 Macro Assembler V4.00 build 20260614213421 
+Symbol Table                                                                                   Sat Dec  5 15:32:15 2026
+
+                      l52 0AE6                        l45 0A68                        l55 0AC2  
+                      l47 0A76                        l64 0ABE                        l49 0A92  
+                      l82 0A36                        l58 0AD4                        l83 0A38  
+                      l92 0770                        l69 094A                        l78 0AF8  
+                      l86 0A52                        l96 07BE                        u10 0AD0  
+                      u11 0ACC              ___awdiv@sign 0006                       l444 0894  
+                     l457 09F8                       l980 0AD6                       l990 0AE4  
+                     l982 0ADA                       l886 0AC2                       l984 0ADE  
+                     l888 0AD0                       l986 0AE0                       l988 0AE2  
+                     u300 0842                       u301 083E                       u310 085E  
+                     u311 085A                       u320 0884                       u400 0A92  
+                     u321 0880                       u401 0A8E                       u330 095C  
+                     u410 0ABE                       u331 0958                       u411 0ABA  
+                     u340 0976                       u420 08A6                       u500 078E  
+                     u341 0972                       u421 08A2                       u501 078A  
+                     u270 07E6                       u350 0990                       u430 08C6  
+                     u510 07B4                       u271 07E2                       u351 098C  
+                     u431 08C2                       u511 07B0                       u280 0800  
+                     u360 09AE                       u440 0926                       u281 07FC  
+                     u361 09AA                       u441 0922                       u290 0824  
+                     u370 09C4                       u450 094A                       u291 0820  
+                     u371 09C0                       u451 0946                       u460 0A20  
+                     u380 09E8                       u461 0A1C                       u381 09E4  
+                     u470 0A36                       u390 0A76                       u471 0A32  
+                     u391 0A72                       u480 0A46                       u481 0A42  
+                     u490 076A                       u491 0766              ___awmod@sign 0006  
+                    l1030 0AF6                      l1120 07D8                      l1200 0A5C  
+                    l1026 0AE8                      l1130 0808                      l1122 07E6  
+                    l1210 0A98                      l1202 0A64                      l1028 0AEE  
+                    l1140 0834                      l1132 080C                      l1124 07EE  
+                    l1220 08A6                      l1212 0AA4                      l1204 0A66  
+                    l1300 070A                      l1150 0868                      l1142 0842  
+                    l1134 0812                      l1126 07F2                      l1118 07D6  
+                    l1230 08D0                      l1222 08AC                      l1214 0AA6  
+                    l1206 0A78                      l1310 073A                      l1302 0712  
+                    l1152 086E                      l1144 0848                      l1136 0824  
+                    l1128 0800                      l1240 093A                      l1232 08F0  
+                    l1224 08B4                      l1216 0896                      l1208 0A94  
+                    l1320 078E                      l1312 0746                      l1304 071E  
+                    l1250 0A26                      l1242 09FC                      l1146 085E  
+                    l1138 082C                      l1154 0874                      l1170 0968  
+                    l1162 094C                      l1234 08F2                      l1226 08C6  
+                    l1218 0898                      l1322 0798                      l1314 074E  
+                    l1306 0726                      l1252 0A46                      l1244 0A0E  
+                    l1156 0884                      l1148 0866                      l1180 09A0  
+                    l1172 0976                      l1164 094E                      l1236 090C  
+                    l1324 07B4                      l1316 076A                      l1308 0732  
+                    l1260 065E                      l1158 088C                      l1182 09AE  
+                    l1190 09D8                      l1174 097E                      l1166 095C  
+                    l1238 092A                      l1326 07C4                      l1318 0772  
+                    l1270 066A                      l1262 0662                      l1248 0A24  
+                    l1192 09E8                      l1184 09C4                      l1176 0990  
+                    l1168 0964                      l1280 069C                      l1272 066E  
+                    l1264 0664                      l1256 0656                      l1194 09F0  
+                    l1186 09CC                      l1178 0998                      l1290 06D6  
+                    l1282 06AA                      l1274 0678                      l1266 0666  
+                    l1258 065A                      l1188 09D2                      l1292 06E2  
+                    l1284 06B6                      l1276 0680                      l1268 0668  
+                    l1198 0A54                      l1294 06EA                      l1286 06C2  
+                    l1278 068E                      l1296 06F6                      l1288 06CE  
+                    l1298 06FE                      STR_1 0601                      STR_2 063B  
+                    STR_3 064C                      STR_4 0650                      STR_5 062C  
+                    STR_6 0642                      STR_7 0647                      STR_8 0629  
+                    _LATD 0F8C                      _main 0656                      fsr2h 0FDA  
+                    indf2 0FDF                      fsr2l 0FD9                      start 7DBC  
+            ___param_bank 0000                     ?_main 0001           __end_of___awdiv 0896  
+         __end_of___awmod 09FA                     _T0CON 0FD5           ___awdiv@divisor 0003  
+         ___awdiv@counter 0005                     _TMR0H 0FD7                     _TMR0L 0FD6  
+                   _SPBRG 0FAF                     _TXREG 0FAD                     tablat 0FF5  
+                   status 0FD8           __initialization 0AFA              __end_of_main 07D6  
+       __end_of_GY61_Init 0AFA  __end_of_UART_WriteString 0AC0                    ??_main 0013  
+           __activetblptr 0001                    _ADCON1 0FC1                    _ADCON2 0FC0  
+                  _ADRESH 0FC4                    _ADRESL 0FC3          ___awdiv@dividend 0001  
+                  _OSCCON 0FD3         __end_of_UART_Init 0AE8                 ??___awdiv 0005  
+               ??___awmod 0005          ___awdiv@quotient 0007           ___awmod@divisor 0003  
+                  isa$std 0001           ___awmod@counter 0005                    main@dx 0013  
+                  main@dy 001B                    main@dz 001D              __mediumconst 0600  
+                  tblptrh 0FF7                    tblptrl 0FF6                    tblptru 0FF8  
+              __accesstop 0080   __end_of__initialization 0AFA             ___rparam_used 0001  
+   __end_of_UART_WriteInt 094C            __pcstackCOMRAM 0001          _GY61_ReadChannel 09FA  
+                 __Hparam 0000                   __Lparam 0000                   ___awdiv 07D6  
+                 ___awmod 094C              __psmallconst 0600                   __pcinit 0AFA  
+                 __ramtop 0600         ?_UART_WriteString 0002                   __ptext0 0656  
+                 __ptext1 0A54                   __ptext2 0A94                   __ptext3 0896  
+                 __ptext4 094C                   __ptext5 07D6                   __ptext6 0AC0  
+                 __ptext7 0AD6                   __ptext8 09FA                   __ptext9 0AE8  
+               _T0CONbits 0FD5                 _GY61_Init 0AE8        ??_UART_WriteString 0003  
+        ___awmod@dividend 0001      end_of_initialization 0AFA             ??_delay_ms_T0 0003  
+               _RCSTAbits 0FAB            _UART_WriteChar 0AC0                 _UART_Init 0AD6  
+              ?_GY61_Init 0001            UART_WriteInt@i 0012                 _TRISAbits 0F92  
+               _TRISCbits 0F94                 _TRISDbits 0F95                 _TXSTAbits 0FAC  
+  __end_of_UART_WriteChar 0AD6       __end_of_delay_ms_T0 0A94             delay_ms_T0@ms 0001  
+              ?_UART_Init 0001       start_initialization 0AFA           ?_UART_WriteChar 0001  
+__end_of_GY61_ReadChannel 0A54               ??_GY61_Init 0001               _delay_ms_T0 0A54  
+                ?___awdiv 0001                  ?___awmod 0001               ??_UART_Init 0001  
+             __smallconst 0600                  _LATDbits 0F8C   GY61_ReadChannel@channel 0005  
+           _UART_WriteInt 0896                _ADCON0bits 0FC2                 main@raw_x 0015  
+               main@raw_y 0017                 main@raw_z 0019                  __Hrparam 0000  
+                __Lrparam 0000            ?_UART_WriteInt 0009              __Lsmallconst 0600  
+       GY61_ReadChannel@i 0006          ??_UART_WriteChar 0001                  isa$xinst 0000  
+       ?_GY61_ReadChannel 0001        ??_GY61_ReadChannel 0003                _INTCONbits 0FF2  
+     UART_WriteString@str 0002          _UART_WriteString 0A94              ?_delay_ms_T0 0001  
+         ??_UART_WriteInt 000B          UART_WriteInt@buf 000B          UART_WriteInt@val 0009  
+         UART_WriteChar@c 0001  

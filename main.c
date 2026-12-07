@@ -1,6 +1,9 @@
 // ============================================================================
 // Motion-detective game controller - main
-//   GY-61 tilt -> LEDs on RD0 ~ RD3, debug output over UART (PuTTY)
+//   GY-61 tilt -> result printed over UART (PuTTY)
+//   RB0 button (external pull-up) -> LED on RD0
+//     short press : ON <-> OFF
+//     long press (>= 0.3s) : blink
 // ============================================================================
 #include "settings/config.h"
 #include "settings/system.h"
@@ -9,6 +12,7 @@
 #include "settings/filter.h"
 #include "settings/tilt.h"
 #include "settings/led.h"
+#include "settings/button.h"
 
 // Print one status line to the terminal
 static void UART_PrintTilt(int dx, int dy, int dz, unsigned char lr, unsigned char fb) {
@@ -35,6 +39,8 @@ void main(void) {
     UART_Init();
     GY61_Init();
     LED_Init();
+    Button_Init();
+    Timebase_Init();
 
     delay_ms_T0(200);
     UART_WriteString("\r\nGY-61 Tilt LED Test Started\r\n");
@@ -46,13 +52,20 @@ void main(void) {
     int dx, dy, dz;
     int dy_acc, dz_acc;                 // acc : accumulator, tend to store old value
     unsigned char print_counter = 0;
+    unsigned int  dt_ms;
+    unsigned char btn_evt;
 
     // Seed the filters with the first reading so they don't start from 0
     GY61_ReadCorrected(&dx, &dy, &dz);
     LPF_Reset(&dy_acc, dy);
     LPF_Reset(&dz_acc, dz);
 
+    (void)Timebase_ElapsedMs();         // drop the start-up time, count from here
+
     while (1) {
+        // 0. Real time since last loop (includes UART print time)
+        dt_ms = Timebase_ElapsedMs();
+
         // 1. Read + ratiometric correction
         GY61_ReadCorrected(&dx, &dy, &dz);
 
@@ -64,7 +77,12 @@ void main(void) {
         TiltAxis_Confirm(&lr, Tilt_GetLR(lr.state, dz));
         TiltAxis_Confirm(&fb, Tilt_GetFB(fb.state, dy));
 
-        LED_ShowTilt(lr.state, fb.state);
+        // 4. Button -> LED (RD0)
+        btn_evt = Button_Update(dt_ms);
+        LED_StatusUpdate(btn_evt, dt_ms);
+
+        if (btn_evt == BTN_EVT_SHORT)     UART_WriteString("[BTN] short\r\n");
+        else if (btn_evt == BTN_EVT_LONG) UART_WriteString("[BTN] long\r\n");
 
         // Print every ~140ms (7 * 20ms) so the terminal stays readable
         //   dX = raw (uncorrected), dY / dZ = corrected + filtered

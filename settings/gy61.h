@@ -9,9 +9,9 @@
 // ============================================================================
 
 // Resting offsets (raw ADC value when the board is level, X pointing up)
-#define OFFSET_X        415
-#define OFFSET_Y        350
-#define OFFSET_Z        350
+#define OFFSET_X        400
+#define OFFSET_Y        320
+#define OFFSET_Z        340
 
 void GY61_Init(void);
 

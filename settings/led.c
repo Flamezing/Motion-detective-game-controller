@@ -1,29 +1,56 @@
 #include "config.h"
 #include "led.h"
-#include "tilt.h"
+#include "button.h"
 
-// LED bit positions on PORTD
-#define LED_LEFT        0x01    // RD0 (Pin 19)
-#define LED_RIGHT       0x02    // RD1 (Pin 20)
-#define LED_FRONT       0x04    // RD2 (Pin 21)
-#define LED_BACK        0x08    // RD3 (Pin 22)
-#define LED_MASK        0x0F
+#define LED_STATUS      0x01    // RD0 (Pin 19): button status LED
+
+// Status LED modes
+#define STATUS_OFF      0
+#define STATUS_ON       1
+#define STATUS_BLINK    2
+
+static unsigned char status_mode = STATUS_OFF;
+static unsigned char blink_on    = 0;   // current ON/OFF phase while blinking
+static unsigned int  blink_ms    = 0;   // time spent in the current phase
 
 void LED_Init(void) {
-    // RD0 ~ RD3 as LED outputs, RD4 ~ RD7 untouched
-    TRISD &= (unsigned char)~LED_MASK;
-    LATD  &= (unsigned char)~LED_MASK;  // All 4 LEDs OFF at start
+    // RD0 as LED output, RD1 ~ RD7 untouched
+    TRISD &= (unsigned char)~LED_STATUS;
+    LATD  &= (unsigned char)~LED_STATUS;    // LED OFF at start
+
+    status_mode = STATUS_OFF;
+    blink_on    = 0;
+    blink_ms    = 0;
 }
 
-void LED_ShowTilt(unsigned char lr, unsigned char fb) {
-    unsigned char pattern = 0;
+void LED_StatusUpdate(unsigned char evt, unsigned int dt_ms) {
+    // 1. Button event -> change mode
+    if (evt == BTN_EVT_SHORT) {
+        if (status_mode == STATUS_OFF) status_mode = STATUS_ON;
+        else                           status_mode = STATUS_OFF;   // ON or BLINK -> OFF
+    } else if (evt == BTN_EVT_LONG) {
+        if (status_mode == STATUS_BLINK) {
+            status_mode = STATUS_ON;                                // stop blinking, stay lit
+        } else {
+            status_mode = STATUS_BLINK;
+            blink_on    = 1;                                        // start with LED lit
+            blink_ms    = 0;
+        }
+    }
 
-    if (lr == TILT_NEG)      pattern |= LED_LEFT;
-    else if (lr == TILT_POS) pattern |= LED_RIGHT;
+    // 2. Blink timing
+    if (status_mode == STATUS_BLINK) {
+        blink_ms += dt_ms;
+        while (blink_ms >= LED_BLINK_HALF_MS) {
+            blink_ms -= LED_BLINK_HALF_MS;
+            blink_on ^= 1;
+        }
+    }
 
-    if (fb == TILT_NEG)      pattern |= LED_FRONT;
-    else if (fb == TILT_POS) pattern |= LED_BACK;
-
-    // Write RD0 ~ RD3 in one go, keep RD4 ~ RD7 unchanged
-    LATD = (unsigned char)((LATD & (unsigned char)~LED_MASK) | pattern);
+    // 3. Drive RD0 only (other PORTD pins unchanged)
+    if (status_mode == STATUS_ON || (status_mode == STATUS_BLINK && blink_on)) {
+        LATD |= LED_STATUS;
+    } else {
+        LATD &= (unsigned char)~LED_STATUS;
+    }
 }

@@ -1,6 +1,8 @@
 // ============================================================================
 // Motion-detective game controller - main
-//   GY-61 tilt -> result printed over UART (PuTTY)
+//   GY-61 tilt -> result printed over UART
+//     UART_GAME_MODE 1 : "G,dY,dZ,btn" every loop (Python game, see game/)
+//     UART_GAME_MODE 0 : readable debug lines (PuTTY / screen)
 //   RB0 button (external pull-up) -> LED on RD0
 //     short press : ON <-> OFF
 //     long press (>= 0.3s) : blink
@@ -14,6 +16,7 @@
 #include "settings/led.h"
 #include "settings/button.h"
 
+#if !UART_GAME_MODE
 // Print one status line to the terminal
 static void UART_PrintTilt(int dx, int dy, int dz, unsigned char lr, unsigned char fb) {
     UART_WriteString("dX:");
@@ -33,6 +36,20 @@ static void UART_PrintTilt(int dx, int dy, int dz, unsigned char lr, unsigned ch
     else if (fb == TILT_POS) UART_WriteString("BACK\r\n");
     else                     UART_WriteString("-\r\n");
 }
+#endif
+
+#if UART_GAME_MODE
+// Game mode line: "G,<dY>,<dZ>,<btn>\r\n"  (btn: 0 none, 1 short, 2 long)
+static void UART_PrintGame(int dy, int dz, unsigned char btn_evt) {
+    UART_WriteString("G,");
+    UART_WriteInt(dy);
+    UART_WriteChar(',');
+    UART_WriteInt(dz);
+    UART_WriteChar(',');
+    UART_WriteChar((char)('0' + btn_evt));
+    UART_WriteString("\r\n");
+}
+#endif
 
 void main(void) {
     Clock_Init();
@@ -81,6 +98,12 @@ void main(void) {
         btn_evt = Button_Update(dt_ms);
         LED_StatusUpdate(btn_evt, dt_ms);
 
+#if UART_GAME_MODE
+        // Game mode: one compact line every loop, button event included,
+        // so the game never misses an event and gets the freshest dY / dZ
+        (void)print_counter;
+        UART_PrintGame(dy, dz, btn_evt);
+#else
         if (btn_evt == BTN_EVT_SHORT)     UART_WriteString("[BTN] short\r\n");
         else if (btn_evt == BTN_EVT_LONG) UART_WriteString("[BTN] long\r\n");
 
@@ -90,6 +113,7 @@ void main(void) {
             print_counter = 0;
             UART_PrintTilt(dx, dy, dz, lr.state, fb.state);
         }
+#endif
 
         delay_ms_T0(LOOP_DT_MS);
     }

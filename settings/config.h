@@ -10,4 +10,11 @@
 
 #define LOOP_DT_MS      20          // 20ms per main loop tick (50Hz)
 
+// UART output format
+//   1 : game mode  - one short line EVERY loop, for the Python game
+//                    "G,<dY>,<dZ>,<btn>\r\n"   btn: 0 none, 1 short, 2 long
+//                    e.g. "G,23,-41,0"  (~15 chars -> ~16ms @ 9600, ~28 lines/s)
+//   0 : debug mode - readable line every ~140ms + "[BTN] ..." lines (PuTTY / screen)
+#define UART_GAME_MODE  1
+
 #endif // CONFIG_H

@@ -55,3 +55,27 @@ unsigned int Timebase_ElapsedMs(void) {
     t1_rem  = (unsigned int)(total % T1_TICKS_1MS);
     return (unsigned int)(total / T1_TICKS_1MS);
 }
+
+// ---------------------------------------------------------------------------
+// Fixed-period loop (uses Timer1 too, does not touch t1_last / t1_rem)
+// ---------------------------------------------------------------------------
+static unsigned int loop_start = 0;     // TMR1 value when the current loop began
+
+void Loop_Start(void) {
+    loop_start = Timer1_Read();
+}
+
+// Wait until period_ms has passed since the current loop began.
+// period_ms must be < 262 (TMR1 wraps every 65536 / 250 = 262ms).
+// Returns 1 if this loop already took longer than period_ms (overrun).
+unsigned char Loop_WaitPeriod(unsigned int period_ms) {
+    unsigned int period = (unsigned int)(period_ms * T1_TICKS_1MS);  // 20ms -> 5000 ticks
+
+    if ((unsigned int)(Timer1_Read() - loop_start) >= period) {
+        loop_start = Timer1_Read();     // too late: don't catch up, restart from now
+        return 1;
+    }
+    while ((unsigned int)(Timer1_Read() - loop_start) < period);
+    loop_start += period;               // next loop starts exactly one period later
+    return 0;
+}

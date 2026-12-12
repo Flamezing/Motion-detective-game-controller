@@ -3,7 +3,7 @@
 //   GY-61 tilt -> result printed over UART
 //     UART_GAME_MODE 1 : "G,dY,dZ,btn" every loop (Python game, see game/)
 //     UART_GAME_MODE 0 : readable debug lines (PuTTY / screen)
-//   RB0 button (external pull-up) -> LED on RD0
+//   RB0 / INT0 button (external pull-up, interrupt) -> LED on RD0
 //     short press : ON <-> OFF
 //     long press (>= 0.3s) : blink
 // ============================================================================
@@ -59,6 +59,8 @@ void main(void) {
     Button_Init();
     Timebase_Init();
 
+    INTCONbits.GIE = 1;                 // enable interrupts (only INT0 is used, ISR in button.c)
+
     delay_ms_T0(200);
     UART_WriteString("\r\nGY-61 Tilt LED Test Started\r\n");
 
@@ -78,6 +80,7 @@ void main(void) {
     LPF_Reset(&dz_acc, dz);
 
     (void)Timebase_ElapsedMs();         // drop the start-up time, count from here
+    Loop_Start();                       // loop period counts from here
 
     while (1) {
         // 0. Real time since last loop (includes UART print time)
@@ -94,7 +97,7 @@ void main(void) {
         TiltAxis_Confirm(&lr, Tilt_GetLR(lr.state, dz));
         TiltAxis_Confirm(&fb, Tilt_GetFB(fb.state, dy));
 
-        // 4. Button -> LED (RD0)
+        // 4. Button (edges caught by INT0) -> LED (RD0)
         btn_evt = Button_Update(dt_ms);
         LED_StatusUpdate(btn_evt, dt_ms);
 
@@ -115,6 +118,8 @@ void main(void) {
         }
 #endif
 
-        delay_ms_T0(LOOP_DT_MS);
+        // 5. Wait out the rest of this loop: every loop is LOOP_DT_MS long,
+        //    however long the work above (mostly UART) took
+        (void)Loop_WaitPeriod(LOOP_DT_MS);
     }
 }

@@ -15,4 +15,13 @@ void delay_ms_T0(unsigned int ms);      // Blocking delay using Timer0
 void Timebase_Init(void);
 unsigned int Timebase_ElapsedMs(void);  // ms since the previous call
 
+// Fixed-period main loop (also on Timer1, call after Timebase_Init)
+//   Loop_Start()         : mark the start of the first loop
+//   Loop_WaitPeriod(ms)  : wait until ms has passed since the loop began,
+//                          so every loop takes the same time no matter how
+//                          long its work was. ms must be < 262.
+//                          Returns 1 if the loop's work already took longer.
+void Loop_Start(void);
+unsigned char Loop_WaitPeriod(unsigned int period_ms);
+
 #endif // SYSTEM_H

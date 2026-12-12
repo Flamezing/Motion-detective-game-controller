@@ -30,7 +30,7 @@ STALL_RESTART_S = 4.0      # reader connected but silent this long -> reconnect
 #   swing_lookback_s: how far back to look for the angle before a swing
 #   angle_smooth    : display smoothing (1.0 = none)
 INPUT_PROFILES = {
-    # new firmware "G,dY,dZ,btn" every loop (~28 Hz)
+    # new firmware "G,dY,dZ,btn" every loop (fixed 20ms loop -> ~50 Hz)
     "game": dict(label="遊戲模式韌體", latency_s=0.06, perfect_window_s=0.40,
                  extra_window_s=0.0, swing_lookback_s=0.30, angle_smooth=0.4),
     # current firmware "dX:.. dY:.. dZ:.." measured ~5 Hz (one line per ~200 ms) + ~80 ms filter lag
